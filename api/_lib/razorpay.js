@@ -71,7 +71,7 @@ export const PLANS = {
     kind: "order",
     label: "Starter website plan, 12 months paid upfront",
     yearly: paise(8999),
-    setup: SETUP_FEE,
+    setup: 0,
   },
 };
 
