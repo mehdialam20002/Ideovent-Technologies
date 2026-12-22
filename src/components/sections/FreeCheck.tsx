@@ -1,7 +1,6 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CtaButton } from "@/components/ui/cta-button";
 import { Reveal } from "@/components/motion/Reveal";
-import { useSingleton } from "@/lib/cms/context";
 
 /**
  * THE FREE WEBSITE CHECK, the offer. New on 26 Sep 2026
@@ -66,10 +65,7 @@ const COLUMNS = [
 ];
 
 export default function FreeCheck() {
-  const contact = useSingleton("contact");
-  // "We reply to new enquiries within two working days." → "within two working days"
-  const when =
-    contact.responseTimePromise?.match(/within [^.]+/i)?.[0] ?? "within two working days";
+  const when = "the same working day";
 
   return (
     // RHYTHM: between the proof band (pb-16 → md pb-20) and Process
