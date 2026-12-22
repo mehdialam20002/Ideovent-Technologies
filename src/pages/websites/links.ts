@@ -25,6 +25,8 @@ export const WEBSITE_LINKS: WebsiteLink[] = [
   { label: "For dental clinics", href: "/websites/dental-clinic", description: "Treatments, fees, timings and appointment requests on WhatsApp." },
   { label: "For schools", href: "/websites/school", description: "Admissions, notices, the fee structure and the CBSE disclosure page." },
   { label: "For coaching institutes", href: "/websites/coaching-institute", description: "Courses, batch timings, fees and demo class requests." },
+  { label: "For gyms", href: "/websites/gym", description: "Plans, fees, trainers and free trial requests on WhatsApp." },
+  { label: "For salons", href: "/websites/salon", description: "Services, price list, offers and booking on WhatsApp." },
   // The monthly figure always travels with its setup fee and its term.
   { label: "On a monthly plan", href: "/websites/899-per-month", description: `${monthlyLine(s)}, ${termLine(s)}.` },
   { label: "For every kind of business", href: "/websites", description: "Shops, salons, gyms and firms too, and both ways to pay." },
