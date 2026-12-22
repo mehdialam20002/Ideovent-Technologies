@@ -133,19 +133,16 @@ export function useResolvedNav(items: NavItem[]): ResolvedNavItem[] {
       return groups;
     };
 
-    // Ensure /careers is always reachable as a top-level item in both desktop
-    // navbar and mobile sidebar even when an older navigation row is stored in CMS.
-    const hasTopCareers = items.some((it) => it.href === "/careers");
-    const effectiveItems = hasTopCareers
-      ? items
-      : (() => {
-          const idx = items.findIndex((it) => it.label === "Company" || it.href === "/about");
-          const next = [...items];
-          const careersItem: NavItem = { label: "Careers", href: "/careers" };
-          if (idx >= 0) next.splice(idx, 0, careersItem);
-          else next.push(careersItem);
-          return next;
-        })();
+    // Buyer-first nav (22 Dec 2026 audit): Websites and Contact are top-level;
+    // EduFlow (in development) and Careers (not for buyers) live in the footer
+    // and Company panel. Enforced here so an older CMS navigation row cannot
+    // bring them back.
+    const buyerItems = items.filter((it) => it.href !== "/eduflow" && it.href !== "/careers");
+    const effectiveItems: NavItem[] = [
+      ...(buyerItems.some((it) => it.href === "/websites") ? [] : [{ label: "Websites", href: "/websites" }]),
+      ...buyerItems,
+      ...(buyerItems.some((it) => it.href === "/contact") ? [] : [{ label: "Contact", href: "/contact" }]),
+    ];
 
     return effectiveItems.map((item, i) => {
       const key = `${item.href}-${i}`.replace(/[^a-zA-Z0-9-]/g, "-").replace(/-+/g, "-");
