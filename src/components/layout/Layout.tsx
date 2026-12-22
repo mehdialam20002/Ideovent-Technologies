@@ -35,6 +35,12 @@ export default function Layout({ children }: { children: ReactNode }) {
           lazy-loads the card. Last in the DOM so it is last in the tab
           order and never ahead of the page's own content. */}
       <LeadPopupMount />
+      <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-border bg-background/95 backdrop-blur lg:hidden">
+        <a href="tel:+917761921786" className="py-3 text-center text-sm font-medium">Call</a>
+        <a href="https://wa.me/917761921786?text=Hi%20Ideovent%2C%20I%20saw%20your%20website%20and%20have%20a%20question." target="_blank" rel="noreferrer" className="py-3 text-center text-sm font-semibold text-green-700 dark:text-green-400">WhatsApp</a>
+        <a href="/contact" className="py-3 text-center text-sm font-medium">Free check</a>
+      </nav>
+      <div className="h-12 lg:hidden" aria-hidden="true" />
     </div>
   );
 }
