@@ -61,9 +61,11 @@ export function clone<T>(v: T): T {
  * document resurrecting itself after somebody removed it on purpose.
  *
  * Do NOT add ordinary content collections to this list. Deleting a seeded
- * project or FAQ from /admin must actually delete it.
+ * project or FAQ from /admin must actually delete it. Blogs are merged for
+ * the same reason: publishing a new post in admin must not make the seeded
+ * posts disappear.
  */
-const MERGE_BY_ID: (keyof ContentData)[] = ["certificates"];
+const MERGE_BY_ID: (keyof ContentData)[] = ["certificates", "blogs"];
 
 /** Merge a stored snapshot over the seed so new seed keys survive but user edits win. */
 export function mergeWithSeed(stored: Partial<ContentData> | null | undefined): ContentData {
