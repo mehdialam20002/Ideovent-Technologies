@@ -132,7 +132,7 @@ export const PITCH_PACKAGES: PitchPackageOption[] = [
     id: "portal",
     market: "india",
     label: "Coaching or school portal",
-    range: "₹40,000 to ₹85,000",
+    range: "₹49,999 to ₹99,999",
     timeline: "6 to 10 weeks from the advance and your content",
     href: "/pricing#portal",
     summary: "A system that runs the office, not a website with a login on it.",
