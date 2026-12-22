@@ -83,7 +83,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/contact": {
     title: "Contact Ideovent: Website Quote on WhatsApp | New Delhi",
     description:
-      "Send your website address or idea. We reply on WhatsApp within two working days with what we found or a written quote. +91 77619 21786, Saket, New Delhi.",
+      "Send your website address or idea. We reply on WhatsApp the same working day with what we found or a written quote. +91 77619 21786, Saket, New Delhi.",
     h1: "Get a website quote or a free website check",
     crumb: "Contact",
   },
