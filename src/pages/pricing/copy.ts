@@ -200,7 +200,7 @@ export const CARE_ROWS: { label: string; values: string[] }[] = [
   { label: "Restore from the last verified backup on request", values: ["Yes", "Yes", "Yes"] },
   { label: "Security updates, tested before release", values: ["Yes", "Yes", "Yes"] },
   { label: "SSL, domain and hosting expiry tracking", values: ["Yes", "Yes", "Yes"] },
-  { label: "Content-change hours included", values: ["1 hour", "3 hours", "6 hours"] },
+  { label: "Content-change hours included", values: ["30 minutes", "3 hours", "6 hours"] },
   { label: "Unused hours carried into the next month", values: ["No", "No", "No"] },
   { label: "First reply, in working hours", values: ["48 working hours", "24 working hours", "Same working day"] },
   { label: "Monthly report: uptime, backups, updates, hours used", values: ["No", "Yes", "Yes"] },
