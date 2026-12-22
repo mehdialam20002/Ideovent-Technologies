@@ -161,6 +161,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     h1: "Coaching institute website with courses, batches and fees",
     crumb: "Coaching institute website",
   },
+  "/websites/gym": {
+    title: `Gym Website Design in Delhi, from ${inr(ONE_TIME.website.min)} | Ideovent`,
+    description: `Gym website with plans, fees, trainers, timings and WhatsApp trial requests. ${bandRange(ONE_TIME.website)} one time, or ${websiteMonthly}.`,
+    h1: "A gym website with plans, fees and free trial booking",
+    crumb: "Gym website",
+  },
+  "/websites/salon": {
+    title: `Salon Website Design in Delhi, from ${inr(ONE_TIME.website.min)} | Ideovent`,
+    description: `Salon website with services, price list, offers, timings and WhatsApp booking. ${bandRange(ONE_TIME.website)} one time, or ${websiteMonthly}.`,
+    h1: "A salon website with services, prices and easy booking",
+    crumb: "Salon website",
+  },
   "/websites/899-per-month": {
     title: `Website for ${inr(starter.monthly)}/month + ${inr(starter.setup)} Setup, ${starter.months} Months | Ideovent`,
     description: `Business website on a ${termLine(starter)}: ${monthlyLine(starter)}. Hosting, SSL, a WhatsApp button and ${starter.changesPerMonth} changes a month. First year ${inr(firstYearTotal(starter))} in all.`,
