@@ -102,7 +102,7 @@ export default function Contact() {
           <div className="mt-8 grid gap-x-14 gap-y-5 lg:grid-cols-2">
             <p className="text-lg text-foreground/85 text-pretty">
               That is a better first message than a brief.{" "}
-              {contact.responseTimePromise || "We reply to new enquiries within two working days."}
+              {contact.responseTimePromise || "We reply on WhatsApp the same working day."}
             </p>
             <p className="text-base text-muted-foreground text-pretty">
               Nobody will put a call in your calendar, and there is no sequence of follow-up
