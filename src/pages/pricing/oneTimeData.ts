@@ -204,7 +204,7 @@ export const SERVICE_LINES: ServiceLine[] = [
         name: "Stage 01. Discovery",
         // [[SAAS_DISCOVERY_FEE]] is undecided, so the price line says what is
         // true about it rather than printing a number nobody has agreed.
-        price: "Fixed fee",
+        price: "₹9,999",
         meta: "Agreed before it starts · 1 to 2 weeks",
         features: [
           "Written scope with an exclusions list",
