@@ -1,5 +1,7 @@
 import { coaching } from "./coaching";
 import { dental } from "./dental";
+import { gym } from "./gym";
+import { salon } from "./salon";
 import { hub } from "./hub";
 import { monthly } from "./monthly";
 import { school } from "./school";
@@ -16,6 +18,8 @@ export const WEBSITE_PAGES: Record<WebsitePageId, WebsitePage> = {
   "dental-clinic": dental,
   school,
   "coaching-institute": coaching,
+  gym,
+  salon,
   "899-per-month": monthly,
 };
 
