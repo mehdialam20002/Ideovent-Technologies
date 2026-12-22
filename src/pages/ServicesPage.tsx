@@ -383,7 +383,7 @@ export default function ServicesPage() {
                 <p className="mt-5 max-w-xl text-base text-muted-foreground text-pretty md:text-lg">
                   One call, then a scope with an exclusions list and a fixed price, and the number
                   does not move after that unless you approve a written change note.{" "}
-                  {contact.responseTimePromise ? contact.responseTimePromise: "We reply to new enquiries within two working days."}
+                  {contact.responseTimePromise ? contact.responseTimePromise: "We reply on WhatsApp the same working day."}
                 </p>
               </div>
               <div className="flex flex-col gap-4 md:items-end md:pb-2">
