@@ -303,7 +303,7 @@ export const seed: ContentData = {
     // "Mon. Fri · 9:00 AM, 6:00 PM IST" read as four fragments rather than as
     // two ranges: the full stop and the comma were standing in for dashes that
     // were removed under the no-em-dash rule. "to" is the word the dash meant.
-    businessHours: "Mon to Fri · 9:00 AM to 6:00 PM IST",
+    businessHours: "Mon to Sat · 9:00 AM to 7:00 PM IST",
     // NOT "within 24 hours". That number was one of the unevidenced counters
     // removed from the old site ("24h Avg. response time": never measured,
     // see the STATS note below), and as a promise it also undercuts the
@@ -313,7 +313,7 @@ export const seed: ContentData = {
     // contractually owed is a commitment nobody has agreed to honour. Two
     // working days is the weakest documented commitment, so it is the one that
     // can be met. Raise it only when the AMC contract raises with it.
-    responseTimePromise: "We reply to new enquiries within two working days.",
+    responseTimePromise: "We reply on WhatsApp the same working day.",
     mapEmbedUrl:
       "https://www.google.com/maps?q=Saket,+New+Delhi,+Delhi,+India&output=embed",
   },
@@ -398,8 +398,8 @@ export const seed: ContentData = {
         // EduFlow is the flagship product in _assets/FACTS.md. It is in
         // development, and the page says so above the fold: a nav label is not
         // a claim that it ships. One page, so no panel.
-        { label: "EduFlow", href: "/eduflow" },
-        { label: "Careers", href: "/careers" },
+        { label: "Websites", href: "/websites" },
+        { label: "Contact", href: "/contact" },
         /*
           "About" became "Company". About on its own left LaunchPad, the writing,
           the FAQ and the certificate verifier reachable from the footer only, so
@@ -459,7 +459,7 @@ export const seed: ContentData = {
                 {
                   label: "Get a free website check",
                   href: "/contact",
-                  description: "Send your website address. We reply on WhatsApp within two working days.",
+                  description: "Send your website address. We reply on WhatsApp the same working day.",
                 },
               ],
             },
@@ -604,7 +604,7 @@ export const seed: ContentData = {
         "Since 2019",
         "Udyam-registered MSME",
         "Your domain stays in your name",
-        "You talk directly to the partners, Mehdi Alam and Abhishek Tiwari",
+        "WhatsApp par baat kar sakte hain — Hindi ya English, jaise aapko easy lage",
       ],
       // NO SCREENSHOTS IN THE HERO EITHER (1 Oct 2026, the same message: "mat
       // dikhao project ya pricing yahan"). The strip of four template phone
