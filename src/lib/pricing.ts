@@ -91,7 +91,7 @@ export const PLANS: Record<PlanId, MonthlyPlan> = {
       "2 content changes a month, made by us",
       "Support on WhatsApp",
     ],
-    yearly: { price: 8999, setupApplies: true },
+    yearly: { price: 8999, setupApplies: false },
   },
   growth: {
     id: "growth",
@@ -136,7 +136,7 @@ export const yearlySaving = (p: MonthlyPlan) => (p.yearly ? p.monthly * p.months
  * While it is null the pages say the price is written into the plan before the
  * setup fee is paid, which is true without a number; set it and they print it.
  */
-export const BUYOUT_PRICE: number | null = null;
+export const BUYOUT_PRICE: number | null = 4999;
 
 /* ─────────────────────── One-time packages (FACTS.md) ─────────────────────── */
 
@@ -162,11 +162,11 @@ export interface Band {
   ₹20,000, which is also his to decide.
 */
 export const ONE_TIME: Record<"landing" | "website" | "portal" | "software", Band> = {
-  landing: { label: "Landing page or single page", min: 8000, max: 20000, tiers: [8000, 12500, 20000], anchor: "business-website" },
+  landing: { label: "Landing page or single page", min: 7999, max: 16999, tiers: [7999, 11999, 16999], anchor: "business-website" },
   // tiers[1] (₹18,000) awaits Mehdi's confirmation; see the note above.
-  website: { label: "Website", min: 12000, max: 25000, tiers: [12000, 18000, 25000], anchor: "school-website" },
-  portal: { label: "Portal or web app", min: 40000, max: 85000, tiers: [40000, 58500, 85000], anchor: "portal" },
-  software: { label: "Custom software", min: 90000, tiers: [90000], anchor: "custom-saas" },
+  website: { label: "Website", min: 9999, max: 27999, tiers: [9999, 17999, 27999], anchor: "school-website" },
+  portal: { label: "Portal or web app", min: 49999, max: 99999, tiers: [49999, 74999, 99999], anchor: "portal" },
+  software: { label: "Custom software", min: 99999, tiers: [99999], anchor: "custom-saas" },
 };
 
 /** "₹8,000-₹20,000", or "From ₹90,000" on an open-ended band. */
