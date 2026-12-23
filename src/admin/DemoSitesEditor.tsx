@@ -90,7 +90,7 @@ const STATUS_STYLES: Record<DemoStatus, string> = {
 const KIND_LABEL: Record<DemoKind, string> = {
   school: "School",
   coaching: "Coaching",
-  dental: "Dental clinic",
+  dental: "Dental clinic", photographer: "Photographer",
 };
 
 /* A dental record is a clinic (28 Sep 2026): which fields the form shows, and in
