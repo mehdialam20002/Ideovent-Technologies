@@ -1059,7 +1059,7 @@ export type PitchMarket = "india" | "international";
  * results; a dental clinic (28 Sep 2026) sells trust and an appointment. The
  * dental half of the record is `DemoSite.dental` (DentalContent below).
  */
-export type DemoKind = "coaching" | "school" | "dental";
+export type DemoKind = "coaching" | "school" | "dental" | "photographer";
 
 /**
  * WHERE A DEMO IS IN ITS LIFE. This is the field the whole slot system turns
@@ -2426,7 +2426,7 @@ export interface DemoSite extends BaseDoc {
      The shared fields above carry the rest: about, mission, vision,
      established, stats (the trust row), reviews and rating, posts (the
      guides), faq, photos, heroImage, sectionPhotos, contact. */
-  dental?: DentalContent;
+  dental?: DentalContent; photographer?: import("@/lib/demo/templates/photographer/types").PhotographerDemo;
 }
 
 /* ── The slot beside the demo: THE ADMIN HALF ──────────────────────────────
