@@ -113,7 +113,7 @@ export const SITE_THEMES: Record<SiteThemeId, SiteTheme> = {
     radius: "12px",
     motion: "full",
     tokens: {
-      bg: "216 38.5% 97.5%",          /* #F6F8FB */
+      bg: "216 38.5% 97.5%", /* #F6F8FB */
       surface: "0 0% 100%",     /* #FFFFFF */
       surface2: "214 50% 94.5%",    /* #EAF0F8 */
       ink: "216 50% 11.8%",         /* #0F1B2D */
@@ -428,23 +428,23 @@ export const SITE_THEMES: Record<SiteThemeId, SiteTheme> = {
     kind: "dental",
     family: "clinical",
     variant: "a",
-    paletteName: "Teal and cream",
+    paletteName: "Deep teal, soft aqua and white",
     face: "sora",
     radius: "14px",
     motion: "full",
     tokens: {
-      bg: "32 100% 97.5%",           /* #FFF9F2 */
+      bg: "174 45% 97.5%",           /* #FFF9F2 */
       surface: "0 0% 100%",          /* #FFFFFF */
-      surface2: "165 28.6% 94.5%",   /* #EDF5F3 */
+      surface2: "168 42% 93.5%",   /* #EDF5F3 */
       ink: "214 68.1% 13.5%",        /* #0B1F3A */
       inkSoft: "215 19.3% 34.5%",    /* #475569 */
       brand: "175 77.4% 26.1%",      /* #0F766E */
       onBrand: "0 0% 100%",          /* #FFFFFF */
       brandInk: "175 79% 20.6%",     /* #0B5E57 */
       accent: "175 79% 20.6%",       /* #0B5E57 */
-      line: "32 57.7% 79.6%",        /* hairline, darkened to 1.4:1 */
+      line: "168 28% 79.6%",        /* hairline, darkened to 1.4:1 */
       rule: "42 54% 53.9%",          /* #C9A24A */
-      heroBg: "32 100% 97.5%",       /* #FFF9F2 */
+      heroBg: "174 45% 97.5%",       /* #FFF9F2 */
       heroInk: "214 68.1% 13.5%",    /* #0B1F3A */
       heroSoft: "215 19.3% 34.5%",   /* #475569 */
       heroAccent: "175 77.4% 26.1%", /* #0F766E */
@@ -457,14 +457,14 @@ export const SITE_THEMES: Record<SiteThemeId, SiteTheme> = {
     kind: "dental",
     family: "clinical",
     variant: "a",
-    paletteName: "Navy, teal and royal blue",
+    paletteName: "Navy, deep teal and soft aqua",
     face: "sora",
     radius: "14px",
     motion: "full",
     tokens: {
-      bg: "216 38.5% 97.5%",         /* #F6F8FB */
+      bg: "186 42% 97.5%", /* #F6F8FB */
       surface: "0 0% 100%",          /* #FFFFFF */
-      surface2: "208 44.8% 94.3%",   /* #EAF1F7 */
+      surface2: "174 44% 93.5%",   /* #EAF1F7 */
       ink: "214 68.1% 13.5%",        /* #0B1F3A */
       inkSoft: "215 19.3% 34.5%",    /* #475569 */
       brand: "214 68.1% 13.5%",      /* #0B1F3A */
@@ -473,7 +473,7 @@ export const SITE_THEMES: Record<SiteThemeId, SiteTheme> = {
       accent: "224 76.3% 48%",       /* #1D4ED8 */
       line: "218 23.5% 84.1%",       /* hairline, darkened to 1.4:1 */
       rule: "42 54% 53.9%",          /* #C9A24A */
-      heroBg: "216 38.5% 97.5%",     /* #F6F8FB */
+      heroBg: "186 42% 97.5%",     /* #F6F8FB */
       heroInk: "214 68.1% 13.5%",    /* #0B1F3A */
       heroSoft: "215 19.3% 34.5%",   /* #475569 */
       heroAccent: "175 77.4% 26.1%", /* #0F766E */
@@ -549,7 +549,7 @@ export const SITE_THEMES: Record<SiteThemeId, SiteTheme> = {
     radius: "14px",
     motion: "full",
     tokens: {
-      bg: "216 38.5% 97.5%",         /* #F6F8FB */
+      bg: "174 45% 97.5%",         /* #F6F8FB */
       surface: "0 0% 100%",          /* #FFFFFF */
       surface2: "171 46.7% 94.1%",   /* #E9F7F5 */
       ink: "214 68.1% 13.5%",        /* #0B1F3A */
@@ -560,7 +560,7 @@ export const SITE_THEMES: Record<SiteThemeId, SiteTheme> = {
       accent: "175 81.4% 23.1%",     /* #0B6B63 */
       line: "218 23.5% 84.1%",       /* hairline, darkened to 1.4:1 */
       rule: "171 76.9% 64.3%",       /* #5EEAD4 */
-      heroBg: "216 38.5% 97.5%",     /* #F6F8FB */
+      heroBg: "174 45% 97.5%",     /* #F6F8FB */
       heroInk: "214 68.1% 13.5%",    /* #0B1F3A */
       heroSoft: "215 19.3% 34.5%",   /* #475569 */
       heroAccent: "175 77.4% 26.1%", /* #0F766E */
