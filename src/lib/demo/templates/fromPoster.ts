@@ -305,7 +305,7 @@ export function fromPoster(
   /* A clinic's card on a school or coaching template is still a clinic's
      card: its offers are never printed (DCI 8.1.3), whatever the design. */
   const clinicCard = isDentalExtract(input);
-  const x = (clinicCard ? toKind(input as PosterDraft, template.meta.kind) : input) as PosterExtract;
+  const x = (clinicCard ? toKind(input as PosterDraft, template.meta.kind === "photographer" ? "school" : template.meta.kind) : input) as PosterExtract;
   const { site, s, fields, name, city, now } = startFromPoster(template, ctx, x, opts, "An institute");
 
   /* ── Who ── */
