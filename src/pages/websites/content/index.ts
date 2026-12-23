@@ -2,6 +2,7 @@ import { coaching } from "./coaching";
 import { dental } from "./dental";
 import { gym } from "./gym";
 import { salon } from "./salon";
+import { weddingPhotographer } from "./wedding-photographer";
 import { hub } from "./hub";
 import { monthly } from "./monthly";
 import { school } from "./school";
@@ -20,6 +21,7 @@ export const WEBSITE_PAGES: Record<WebsitePageId, WebsitePage> = {
   "coaching-institute": coaching,
   gym,
   salon,
+  "wedding-photographer": weddingPhotographer,
   "899-per-month": monthly,
 };
 
