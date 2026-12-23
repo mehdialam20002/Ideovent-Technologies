@@ -80,3 +80,13 @@
 .dn-quote-in { animation: dn-quote 520ms var(--ds-ease-out) both; }
 @keyframes dn-quote { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dn-quote-in { animation: none; } .dn-lift, .dn-lift .ds-photo img { transition: none !important; } }
+
+/* Readable type (Dec 2026): base 16px/1.6, calm 17px. */
+.ds-site { font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.ds-site[data-family="calm"] { font-size: 17px; }
+.ds-site section[id] { scroll-margin-top: 96px; }
+.ds-site :focus-visible { outline: 3px solid hsl(var(--ds-cta)); outline-offset: 2px; }
+.dn-book, .dn-wa, .dn-emergency { min-height: 48px; font-size: 1rem; font-weight: 600; }
+.dn-actionbar { box-shadow: 0 -6px 24px rgb(20 16 10 / 0.14); }
+.dn-eyebrow { font-size: 12.5px; }
+.dn-prose { line-height: 1.65; }
