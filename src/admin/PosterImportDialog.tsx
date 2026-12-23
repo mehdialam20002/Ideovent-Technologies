@@ -14,7 +14,7 @@ import { TemplatePicker, primaryButton, secondaryButton, templateLabel, inputCla
 
 /** The poster kind a template stands for: school, coaching or (28 Sep 2026) a dental clinic. */
 function posterKindOf(id: string | undefined): AnyPosterKind | undefined {
-  return templateMeta(id)?.kind;
+  const kind = templateMeta(id)?.kind; return kind === "photographer" ? undefined : kind;
 }
 
 const KIND_WORD: Record<AnyPosterKind, string> = { school: "school", coaching: "coaching institute", dental: "dental clinic" };
@@ -357,7 +357,7 @@ export function PosterImportDialog({
               />
               {choice !== "auto" && templateMeta(choice)?.kind !== extract.kind && (
                 <p className="text-xs text-muted-foreground">
-                  The poster reads as a {KIND_WORD[extract.kind]}; this template is a {KIND_WORD[templateMeta(choice)?.kind || extract.kind]}.
+                  The poster reads as a {KIND_WORD[extract.kind]}; this template is a {KIND_WORD[posterKindOf(choice) || extract.kind]}.
                   That works: the template decides the pages, and the shared details (name, city, contact) carry over.
                 </p>
               )}
