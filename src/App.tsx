@@ -328,7 +328,7 @@ export function AppBody() {
         <Route path="/websites/school" element={<WebsiteLanding id="school" />} />
         <Route path="/websites/coaching-institute" element={<WebsiteLanding id="coaching-institute" />} />
         <Route path="/websites/gym" element={<WebsiteLanding id="gym" />} />
-        <Route path="/websites/salon" element={<WebsiteLanding id="salon" />} />
+        <Route path="/websites/salon" element={<WebsiteLanding id="salon" />} />          <Route path="/websites/wedding-photographer" element={<WebsiteLanding id="wedding-photographer" />} />
         <Route path="/websites/899-per-month" element={<WebsiteLanding id="899-per-month" />} />
         {/* Paying for a monthly or yearly website plan with Razorpay (noindex,
             and out of the sitemap: every route here is parameterised or a
