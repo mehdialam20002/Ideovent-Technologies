@@ -1,84 +1,148 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { DemoSite } from "@/lib/cms/types";
 import { dateCheckWhatsAppUrl } from "@/lib/demo/templates/photographer";
 import { FOREVER_STUDIO } from "@/lib/demo/templates/photographer/foreverStudio";
 import type { PhotographerDemo, PortfolioCategory } from "@/lib/demo/templates/photographer/types";
 
-const C = { ivory: "#FAF6EF", cream: "#FDF5ED", maroon: "#5C1A24", gold: "#B08D4C", night: "#0F1015", ink: "#232323" };
-const serif = "'Cormorant Garamond','Playfair Display',serif";
-const sans = "'Inter',sans-serif";
-const wrap = { maxWidth: 1120, margin: "0 auto", padding: "64px 20px" } as const;
-const h2 = { fontFamily: serif, fontSize: "clamp(30px,5vw,46px)", margin: "0 0 18px", fontWeight: 600 } as const;
-const btn = { display: "inline-block", padding: "13px 22px", borderRadius: 999, background: C.maroon, color: C.ivory, textDecoration: "none", fontWeight: 600 } as const;
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap');
+.fs{--ivory:#FAF6EF;--cream:#FDF5ED;--maroon:#5C1A24;--gold:#B08D4C;--green:#1FA855;--night:#0F1015;--ink:#232323;background:var(--ivory);color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.6}
+.fs *{box-sizing:border-box}.fs a{color:inherit}
+.fs-ribbon{background:var(--maroon);color:var(--ivory);text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.04em}
+.fs-nav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,44px);background:rgba(250,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e7dcc8}
+.fs-logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1}.fs-logo small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.42em;color:var(--gold);margin-top:3px}
+.fs-links{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:600}.fs-links a{text-decoration:none}
+.fs-pill{background:var(--green);color:#fff!important;padding:11px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(31,168,85,.3)}
+.fs-hero{min-height:92svh;display:flex;align-items:center;color:#fff;background-size:cover;background-position:center;position:relative}
+.fs-hero-in{max-width:1180px;width:100%;margin:0 auto;padding:90px clamp(20px,5vw,56px);animation:fsUp .9s ease both}
+.fs-eyebrow{letter-spacing:.38em;font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase}
+.fs h1{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,9vw,112px);line-height:.98;margin:16px 0;font-weight:600;max-width:760px}
+.fs h1 em{color:var(--gold);font-style:italic}
+.fs-sub{font-size:clamp(17px,2.4vw,22px);max-width:620px;color:#f6ead9}
+.fs-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.fs-btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent}
+.fs-btn-green{background:var(--green);color:#fff;animation:fsPulse 2.4s infinite}
+.fs-btn-outline{border-color:#fff;color:#fff}
+.fs-note{margin-top:20px;color:#f3dfc2}
+.fs-stats{background:var(--maroon);color:var(--ivory);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));text-align:center}
+.fs-stats div{padding:28px 16px;border-right:1px solid rgba(255,255,255,.14)}.fs-stats b{font-family:'Cormorant Garamond',serif;font-size:40px;display:block;color:var(--gold)}
+.fs-wrap{max-width:1180px;margin:0 auto;padding:84px clamp(20px,5vw,56px)}
+.fs h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,6vw,62px);line-height:1.05;margin:0 0 20px;font-weight:600}
+.fs h2 em{color:var(--gold);font-style:italic}
+.fs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:34px}
+.fs-card{background:var(--cream);border:1px solid #eadfc9;border-radius:22px;padding:28px;animation:fsUp .7s ease both}
+.fs-card img{width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:18px}
+.fs-card h3{font-family:'Cormorant Garamond',serif;font-size:30px;margin:0 0 8px}
+.fs-night{background:var(--night);color:var(--ivory)}
+.fs-filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.fs-filters button{padding:10px 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ivory);cursor:pointer;font-weight:600;text-transform:capitalize}
+.fs-filters button.on{background:var(--gold);color:var(--night)}
+.fs-masonry{columns:3 260px;column-gap:16px}
+.fs-masonry button{padding:0;border:0;background:none;cursor:pointer;width:100%;margin:0 0 16px;break-inside:avoid;overflow:hidden;border-radius:18px}
+.fs-masonry img{width:100%;display:block;border-radius:18px;transition:transform .6s ease}.fs-masonry button:hover img{transform:scale(1.05)}
+.fs-light{position:fixed;inset:0;z-index:60;background:rgba(15,16,21,.97);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px}
+.fs-light img{max-width:94vw;max-height:80vh;border-radius:18px;animation:fsZoom .35s ease both}
+.fs-light button{padding:11px 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.fs-reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:34px}
+.fs-reel{aspect-ratio:9/16;border-radius:24px;background:linear-gradient(160deg,var(--maroon),var(--night));color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;position:relative;overflow:hidden}
+.fs-reel:before{content:'▶';position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:var(--gold)}
+.fs-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:34px}
+.fs-step{border-top:2px solid var(--gold);padding-top:18px}.fs-step b{font-family:'Cormorant Garamond',serif;font-size:28px}
+.fs-packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px;align-items:stretch}
+.fs-pack{background:#fff;border:1px solid #eadfc9;border-radius:26px;padding:32px;display:flex;flex-direction:column}
+.fs-pack.hot{background:var(--maroon);color:var(--ivory);transform:translateY(-10px);box-shadow:0 28px 60px rgba(92,26,36,.28)}
+.fs-badge{align-self:flex-start;background:var(--gold);color:var(--night);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.fs-price{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;margin:12px 0}
+.fs-pack ul{padding-left:20px;flex:1}
+.fs details{background:var(--cream);border:1px solid #eadfc9;border-radius:18px;padding:20px 24px;margin-bottom:14px}
+.fs summary{font-weight:700;cursor:pointer}
+.fs-form{display:grid;gap:16px;max-width:600px}.fs-form label{font-weight:600}
+.fs-form input,.fs-form select{display:block;width:100%;margin-top:7px;padding:15px;border-radius:14px;border:1px solid #d9c9a8;font:inherit;background:#fff}
+.fs-footer{background:var(--night);color:var(--ivory);text-align:center;padding:64px 20px 120px}
+.fs-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:12px;padding:12px;background:rgba(250,246,239,.96);box-shadow:0 -10px 30px rgba(0,0,0,.16)}
+.fs-bar a{flex:1;text-align:center;padding:15px;border-radius:999px;font-weight:700;text-decoration:none}
+@keyframes fsUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fsZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes fsPulse{0%,100%{box-shadow:0 0 0 0 rgba(31,168,85,.45)}50%{box-shadow:0 0 0 12px rgba(31,168,85,0)}}
+@media(max-width:760px){.fs-links a:not(.fs-pill){display:none}.fs-pack.hot{transform:none}}
+@media(prefers-reduced-motion:reduce){.fs *{animation:none!important;transition:none!important}}
+`;
 
 export default function PhotographerSite({ site, demo }: { site?: DemoSite; demo?: PhotographerDemo }) {
   const d = demo ?? site?.photographer ?? FOREVER_STUDIO;
   const [filter, setFilter] = useState<"all" | PortfolioCategory>("all");
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(true);
-  const [muted, setMuted] = useState(true);
-  const [form, setForm] = useState({ name: "", date: "", city: "", packageName: d.packages[0]?.name ?? "" });
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [form, setForm] = useState({ name: "", date: "", city: "", packageName: d.packages[1]?.name ?? d.packages[0]?.name ?? "" });
   const photos = useMemo(() => d.portfolio.photos.filter((p) => filter === "all" || p.category === filter), [d, filter]);
+  const reels = [d.reels.featured, ...d.reels.items].filter(Boolean);
+  const timeline = d.timeline.length >= 5 ? d.timeline : [...d.timeline, { label: "First look", body: "A quiet moment for the two of you before the celebrations begin." }].slice(0, 5);
   const wa = dateCheckWhatsAppUrl(d, form);
-  const reel = d.reels.featured ?? d.reels.items[0];
-  const togglePlay = () => { const v = videoRef.current; if (!v) { setPlaying(!playing); return; } if (v.paused) { void v.play(); setPlaying(true); } else { v.pause(); setPlaying(false); } };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (lightbox === null) return;
+      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "ArrowRight") setLightbox((lightbox + 1) % photos.length);
+      if (e.key === "ArrowLeft") setLightbox((lightbox - 1 + photos.length) % photos.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox, photos.length]);
   return (
-    <div style={{ background: C.ivory, color: C.ink, fontFamily: sans, fontSize: 16, lineHeight: 1.6 }}>
-      <div style={{ background: C.maroon, color: C.ivory, textAlign: "center", padding: "8px 16px", fontSize: 13, letterSpacing: 1 }}>Sample by Ideovent</div>
-      <header style={{ position: "sticky", top: 0, zIndex: 20, background: C.ivory, borderBottom: `1px solid ${C.gold}`, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 20px" }}>
-        <strong style={{ fontFamily: serif, fontSize: 24 }}>{d.studioName}</strong>
-        <nav style={{ display: "flex", gap: 18, alignItems: "center" }}><a href="#packages" style={{ color: C.maroon }}>Packages</a><a href="#date-check" style={btn}>Check your date</a></nav>
+    <div className="fs">
+      <style>{CSS}</style>
+      <div className="fs-ribbon">Free sample homepage by Ideovent for Forever Studio by Rahil — real packages &amp; WhatsApp added.</div>
+      <header className="fs-nav">
+        <div className="fs-logo">Forever Studio<small>BY RAHIL</small></div>
+        <nav className="fs-links"><a href="#portfolio">Portfolio</a><a href="#films">Films</a><a href="#packages">Packages</a><a href="#faq">FAQ</a><a className="fs-pill" href="#date-check">Check your date</a></nav>
       </header>
-      <section style={{ minHeight: "82vh", display: "flex", alignItems: "flex-end", background: d.hero.photo ? `linear-gradient(rgba(15,16,21,.25),rgba(92,26,36,.78)),url(${d.hero.photo.src}) center/cover` : C.night, color: C.ivory }}>
-        <div style={{ ...wrap, width: "100%" }}>
-          <p style={{ letterSpacing: 3, textTransform: "uppercase", color: C.gold }}>{d.tagline}</p>
-          <h1 style={{ fontFamily: serif, fontSize: "clamp(42px,8vw,84px)", lineHeight: 1.05, margin: "10px 0" }}>{d.hero.headline}</h1>
-          <p style={{ maxWidth: 640, fontSize: 19 }}>{d.hero.subline}</p>
-          {d.hero.bookingNote && <p style={{ color: C.cream }}>{d.hero.bookingNote}</p>}
-          <p style={{ display: "flex", gap: 12, flexWrap: "wrap" }}><a href="#date-check" style={{ ...btn, background: C.gold, color: C.night }}>{d.hero.ctas[0]}</a><a href="#portfolio" style={{ ...btn, background: "transparent", border: `1px solid ${C.ivory}` }}>{d.hero.ctas[1]}</a></p>
+      <section className="fs-hero" style={{ backgroundImage: d.hero.photo ? `linear-gradient(90deg,rgba(15,16,21,.82),rgba(92,26,36,.35) 58%,rgba(15,16,21,.12)),url(${d.hero.photo.src})` : undefined }}>
+        <div className="fs-hero-in">
+          <p className="fs-eyebrow">Wedding Photography &amp; Films</p>
+          <h1>Love, in its <em>truest frame.</em></h1>
+          <p className="fs-sub">{d.hero.subline}</p>
+          <div className="fs-ctas"><a className="fs-btn fs-btn-green" href="#date-check">Check your date</a><a className="fs-btn fs-btn-outline" href="#films">Watch the films</a></div>
+          {d.hero.bookingNote && <p className="fs-note">{d.hero.bookingNote}</p>}
         </div>
       </section>
-      <section style={wrap}>
-        <h2 style={h2}>{d.about.heading}</h2><p style={{ maxWidth: 720 }}>{d.about.body}</p>
-        <p><strong>Destinations:</strong> {d.destinations.join(" · ")}</p>
-        {d.stories.map((s) => <article key={s.title} style={{ background: C.cream, padding: 24, borderRadius: 16, marginTop: 18 }}><h3 style={{ fontFamily: serif, fontSize: 28, margin: 0 }}>{s.title}{s.city ? ` — ${s.city}` : ""}</h3><p>{s.summary}</p></article>)}
+      <section className="fs-stats">
+        <div><b>5</b>packages</div><div><b>2 days</b>grand coverage</div><div><b>6–8 wks</b>delivery</div><div><b>Nov–Feb</b>now booking</div>
       </section>
-      <section id="portfolio" style={{ background: C.night, color: C.ivory }}><div style={wrap}>
-        <h2 style={h2}>Portfolio</h2>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 22 }}>{(["all", ...d.portfolio.filters] as const).map((f) => <button key={f} onClick={() => setFilter(f)} style={{ padding: "9px 16px", borderRadius: 999, border: `1px solid ${C.gold}`, background: filter === f ? C.gold : "transparent", color: filter === f ? C.night : C.ivory, cursor: "pointer", textTransform: "capitalize" }}>{f.replace("-", " & ")}</button>)}</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 14 }}>{photos.map((p, i) => <button key={p.src + i} onClick={() => setLightbox(i)} style={{ padding: 0, border: 0, cursor: "pointer", background: "none" }}><img src={p.src} alt={p.alt} loading="lazy" style={{ width: "100%", height: 300, objectFit: "cover", borderRadius: 14, display: "block" }} /></button>)}</div>
-        <p style={{ color: C.gold }}>{d.portfolio.sampleNote}</p>
+      <section className="fs-wrap">
+        <p className="fs-eyebrow">About</p><h2>{d.about.heading}</h2><p style={{ maxWidth: 760 }}>{d.about.body}</p>
+        <p><strong>Destinations:</strong> {d.destinations.join(" · ")}</p>
+        <div className="fs-cards">{d.stories.map((s) => <article className="fs-card" key={s.title}>{s.cover && <img src={s.cover.src} alt={s.cover.alt} loading="lazy" />}<h3>{s.title}{s.city ? ` — ${s.city}` : ""}</h3><p>{s.summary}</p></article>)}</div>
+      </section>
+      <section id="portfolio" className="fs-night"><div className="fs-wrap">
+        <p className="fs-eyebrow">Portfolio</p><h2>Frames that <em>feel like the day.</em></h2>
+        <div className="fs-filters">{(["all", ...d.portfolio.filters] as const).map((f) => <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>{f.replace("-", " & ")}</button>)}</div>
+        <div className="fs-masonry">{photos.map((p, i) => <button key={p.src + i} onClick={() => setLightbox(i)}><img src={p.src} alt={p.alt} loading="lazy" /></button>)}</div>
+        <p style={{ color: "#B08D4C" }}>{d.portfolio.sampleNote}</p>
       </div></section>
-      {lightbox !== null && photos[lightbox] && (
-        <div role="dialog" aria-modal="true" style={{ position: "fixed", inset: 0, zIndex: 50, background: "rgba(15,16,21,.96)", color: C.ivory, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, padding: 20 }}>
-          <img src={photos[lightbox].src} alt={photos[lightbox].alt} style={{ maxWidth: "92vw", maxHeight: "78vh", borderRadius: 14 }} />
-          <div>{lightbox + 1} / {photos.length} — {photos[lightbox].alt}</div>
-          <div style={{ display: "flex", gap: 12 }}><button onClick={() => setLightbox((lightbox - 1 + photos.length) % photos.length)}>← Prev</button><button onClick={() => setLightbox(null)}>Close</button><button onClick={() => setLightbox((lightbox + 1) % photos.length)}>Next →</button></div>
-        </div>)}
-      <section style={{ background: C.cream }}><div style={wrap}>
-        <h2 style={h2}>Reels & films</h2>
-        {reel ? <div style={{ maxWidth: 420 }}><p><a href={reel.src} target="_blank" rel="noreferrer" style={{ color: C.maroon, fontWeight: 600 }}>{reel.title}</a></p>{reel.src.endsWith(".mp4") && <video ref={videoRef} src={reel.src} poster={reel.poster} autoPlay muted={muted} loop playsInline style={{ width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 18 }} />}<p style={{ display: "flex", gap: 10 }}><button onClick={togglePlay}>{playing ? "Pause" : "Play"}</button><button onClick={() => setMuted(!muted)}>{muted ? "Unmute" : "Mute"}</button></p></div> : <p>{d.reels.behaviour}</p>}
+      {lightbox !== null && photos[lightbox] && <div className="fs-light" role="dialog" aria-modal="true"><img src={photos[lightbox].src} alt={photos[lightbox].alt} /><div>{lightbox + 1} / {photos.length} — {photos[lightbox].alt}</div><div style={{ display: "flex", gap: 12 }}><button onClick={() => setLightbox((lightbox - 1 + photos.length) % photos.length)}>← Prev</button><button onClick={() => setLightbox(null)}>Close</button><button onClick={() => setLightbox((lightbox + 1) % photos.length)}>Next →</button></div></div>}
+      <section id="films" style={{ background: "#FDF5ED" }}><div className="fs-wrap">
+        <p className="fs-eyebrow">Films</p><h2>Reels &amp; <em>highlight films</em></h2><p>{d.reels.behaviour}</p>
+        <div className="fs-reels">{reels.map((r) => r && <a className="fs-reel" key={r.title} href={r.src} target="_blank" rel="noreferrer"><span>{r.title}</span><strong>Watch on Instagram →</strong></a>)}</div>
       </div></section>
-      <section style={wrap}><h2 style={h2}>How the day runs</h2><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>{d.timeline.map((t) => <article key={t.label} style={{ background: C.cream, padding: 22, borderRadius: 16 }}><h3 style={{ fontFamily: serif, marginTop: 0 }}>{t.label}</h3><p>{t.body}</p></article>)}</div></section>
-      <section id="packages" style={{ background: C.maroon, color: C.ivory }}><div style={wrap}>
-        <h2 style={h2}>Packages</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 16 }}>{d.packages.map((p) => <article key={p.name} style={{ background: C.ivory, color: C.ink, padding: 24, borderRadius: 18 }}><h3 style={{ fontFamily: serif, fontSize: 28, margin: 0 }}>{p.name}</h3>{p.price && <p style={{ fontSize: 26, color: C.maroon, fontWeight: 700 }}>{p.price}</p>}<p>{p.coverage}</p><p><strong>Team:</strong> {p.team.join(", ")}</p><ul>{p.deliverables.map((x) => <li key={x}>{x}</li>)}</ul></article>)}</div>
+      <section className="fs-wrap"><p className="fs-eyebrow">Timeline</p><h2>How the day <em>unfolds</em></h2><div className="fs-timeline">{timeline.map((t, i) => <div className="fs-step" key={t.label}><b>0{i + 1}. {t.label}</b><p>{t.body}</p></div>)}</div></section>
+      <section id="packages" style={{ background: "#FDF5ED" }}><div className="fs-wrap">
+        <p className="fs-eyebrow">Packages</p><h2>Clear prices, <em>no surprises</em></h2>
+        <div className="fs-packages">{d.packages.map((p) => { const hot = p.name === "Signature"; return <article className={`fs-pack${hot ? " hot" : ""}`} key={p.name}>{hot && <span className="fs-badge">Most booked</span>}<h3 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 34, margin: "10px 0 0" }}>{p.name}</h3>{p.price && <div className="fs-price">{p.price}</div>}<p>{p.coverage}</p><p><strong>Team:</strong> {p.team.join(", ")}</p><ul>{p.deliverables.map((x) => <li key={x}>{x}</li>)}</ul><a className="fs-btn fs-btn-green" href="#date-check" style={{ textAlign: "center" }}>Check your date</a></article>; })}</div>
         <ul>{d.terms.map((t) => <li key={t}>{t}</li>)}</ul>
       </div></section>
-      <section style={wrap}><h2 style={h2}>Questions</h2>{d.faq.map((f) => <details key={f.question} style={{ background: C.cream, padding: "16px 20px", borderRadius: 14, marginBottom: 12 }}><summary style={{ fontWeight: 600, cursor: "pointer" }}>{f.question}</summary><p>{f.answer}</p></details>)}</section>
-      <section id="date-check" style={{ background: C.cream }}><div style={wrap}>
-        <h2 style={h2}>Check your date</h2>
-        <form style={{ display: "grid", gap: 14, maxWidth: 560 }} onSubmit={(e) => e.preventDefault()}>
-          <label>Your name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} style={{ display: "block", width: "100%", padding: 13, marginTop: 6, borderRadius: 10, border: `1px solid ${C.gold}` }} /></label>
-          <label>Wedding date<input required type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} style={{ display: "block", width: "100%", padding: 13, marginTop: 6, borderRadius: 10, border: `1px solid ${C.gold}` }} /></label>
-          <label>City<input required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} style={{ display: "block", width: "100%", padding: 13, marginTop: 6, borderRadius: 10, border: `1px solid ${C.gold}` }} /></label>
-          <label>Package<select value={form.packageName} onChange={(e) => setForm({ ...form, packageName: e.target.value })} style={{ display: "block", width: "100%", padding: 13, marginTop: 6, borderRadius: 10, border: `1px solid ${C.gold}` }}>{d.packages.map((p) => <option key={p.name} value={p.name}>{p.name}{p.price ? ` — ${p.price}` : ""}</option>)}</select></label>
-          {wa && <a href={wa} target="_blank" rel="noreferrer" style={{ ...btn, textAlign: "center" }}>Send date check on WhatsApp</a>}
+      <section className="fs-wrap"><p className="fs-eyebrow">Process</p><h2>Why couples <em>book early</em></h2><div className="fs-cards">{d.process.map((s) => <article className="fs-card" key={s.label}><h3>{s.label}</h3><p>{s.body}</p></article>)}</div></section>
+      <section id="faq" className="fs-wrap" style={{ paddingTop: 0 }}><p className="fs-eyebrow">FAQ</p><h2>Questions, <em>answered</em></h2>{d.faq.map((f) => <details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>
+      <section id="date-check" style={{ background: "#5C1A24", color: "#FAF6EF" }}><div className="fs-wrap">
+        <p className="fs-eyebrow">Date check</p><h2>Is your date <em>still free?</em></h2>
+        <form className="fs-form" onSubmit={(e) => e.preventDefault()}>
+          <label>Your name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+          <label>Wedding date<input required type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} /></label>
+          <label>City<input required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></label>
+          <label>Package<select value={form.packageName} onChange={(e) => setForm({ ...form, packageName: e.target.value })}>{d.packages.map((p) => <option key={p.name} value={p.name}>{p.name}{p.price ? ` — ${p.price}` : ""}</option>)}</select></label>
+          {wa && <a className="fs-btn fs-btn-green" href={wa} target="_blank" rel="noreferrer" style={{ textAlign: "center" }}>Send date check on WhatsApp</a>}
         </form>
       </div></section>
-      <footer style={{ background: C.night, color: C.ivory, padding: "44px 20px 96px", textAlign: "center" }}><p style={{ fontFamily: serif, fontSize: 28 }}>{d.studioName}</p><p>{d.tagline}{d.instagramHandle ? ` · @${d.instagramHandle}` : ""}</p><p style={{ color: C.gold }}>Sample website by Ideovent</p></footer>
-      {d.whatsapp && <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 30, display: "flex", gap: 10, padding: 12, background: C.ivory, boxShadow: "0 -6px 24px rgba(0,0,0,.16)" }}><a href={`tel:+${d.whatsapp}`} style={{ ...btn, flex: 1, textAlign: "center", background: C.night }}>Call</a><a href={`https://wa.me/${d.whatsapp}`} target="_blank" rel="noreferrer" style={{ ...btn, flex: 1, textAlign: "center" }}>WhatsApp</a></div>}
+      <footer className="fs-footer"><div className="fs-logo">Forever Studio<small>BY RAHIL</small></div><p>{d.tagline}{d.instagramHandle ? ` · @${d.instagramHandle}` : ""}</p><p style={{ color: "#B08D4C" }}>Free sample homepage by Ideovent — sample photos, real packages &amp; WhatsApp.</p></footer>
+      {d.whatsapp && <div className="fs-bar"><a href={`tel:+${d.whatsapp}`} style={{ background: "#0F1015", color: "#FAF6EF" }}>Call</a><a href="#date-check" style={{ background: "#1FA855", color: "#fff" }}>Check your date</a></div>}
     </div>
   );
 }
