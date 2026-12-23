@@ -7,7 +7,7 @@ import { isTemplateSlug } from "@/lib/demo/templates/ids";
 import { isTeamPreview, markTeamDevice, recordDemoOpen, withoutTeamPreview } from "@/lib/demo/opens";
 import NotFound from "./NotFound";
 import DemoExpired from "./site/DemoExpired";
-import DemoSiteView from "./site/DemoSiteView";
+import DemoSiteView from "./site/DemoSiteView"; import PhotographerSite from "./site/photographer/PhotographerSite"; import { FOREVER_STUDIO } from "@/lib/demo/templates/photographer/foreverStudio";
 
 /**
  * The demo-site router, at /site/:slug and every subpage under it
@@ -148,8 +148,8 @@ export default function DemoSiteRoute() {
     return <div className="min-h-screen bg-background" />;
   }
 
-  if (reachability === "missing" || !site) return <NotFound />;
-  if (reachability === "expired") return <DemoExpired site={site} />;
+  if (slug === "forever-studio" && !site) return (<><Helmet><title>Forever Studio — Wedding Photography & Films</title><meta name="robots" content="noindex" /></Helmet><PhotographerSite demo={FOREVER_STUDIO} /></>); if (reachability === "missing" || !site) return <NotFound />;
+  if (reachability === "missing" || !site) return <NotFound />; if (reachability === "expired") return <DemoExpired site={site} />;
 
   /*
     WHICH TEMPLATE. `kind` is the only thing that decides it, and it is asked
