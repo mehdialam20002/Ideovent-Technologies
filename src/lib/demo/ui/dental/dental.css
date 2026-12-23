@@ -102,3 +102,13 @@
 @container dnhdr (min-width: 1440px) {
   .dn-hdr-call { display: inline-flex; }
 }
+
+/* Readable type (Dec 2026): base 16px/1.6, calm 17px. */
+.ds-site[data-kind="dental"] { font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.ds-site[data-kind="dental"][data-family="calm"] { font-size: 17px; }
+.ds-site[data-kind="dental"] section[id] { scroll-margin-top: 96px; }
+.ds-site[data-kind="dental"] :focus-visible { outline: 3px solid hsl(var(--ds-cta)); outline-offset: 2px; }
+.ds-site[data-kind="dental"] .dn-book, .ds-site[data-kind="dental"] .dn-wa, .ds-site[data-kind="dental"] .dn-emergency { min-height: 48px; font-size: 1rem; font-weight: 600; }
+.ds-site[data-kind="dental"] .dn-actionbar { box-shadow: 0 -6px 24px rgb(20 16 10 / 0.14); }
+.ds-site[data-kind="dental"] .dn-eyebrow { font-size: 12.5px; }
+.ds-site[data-kind="dental"] .dn-prose { line-height: 1.65; }
