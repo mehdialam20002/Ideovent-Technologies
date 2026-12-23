@@ -53,11 +53,11 @@ type Filter<T extends string> = T | "all";
 const KIND_HEADING: Record<DemoKind, string> = {
   school: "School",
   coaching: "Coaching",
-  dental: "Dental clinics",
+  dental: "Dental clinics", photographer: "Photographers",
 };
 
 /** The order the groups are listed in. */
-const KINDS: DemoKind[] = ["school", "coaching", "dental"];
+const KINDS: DemoKind[] = ["school", "coaching", "dental", "photographer"];
 const countOf = (kind: DemoKind) => TEMPLATES.filter((t) => t.kind === kind).length;
 
 /** `?kind=dental` (or school, coaching) opens the gallery on that kind. */
