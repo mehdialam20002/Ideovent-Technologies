@@ -114,7 +114,7 @@ interface FamilyDefinition {
   themes: {
     school: readonly (DemoSchoolThemeId | SiteSchoolThemeId)[];
     coaching: readonly (CoachingThemeId | SiteCoachingThemeId)[];
-    dental: readonly SiteDentalThemeId[];
+    dental: readonly SiteDentalThemeId[];    photographer: readonly string[];
   };
 }
 
@@ -122,32 +122,32 @@ export const DESIGN_FAMILIES = {
   classic: {
     label: "Classic",
     blurb: "A book voice, small corners, the name as the mass of the hero. Reads like a prospectus.",
-    themes: { school: ["heritage", "quiet-campus", "pinewood", "almanac"], coaching: ["bulletin", "register", "folio"], dental: [] },
+    themes: { school: ["heritage", "quiet-campus", "pinewood", "almanac"], coaching: ["bulletin", "register", "folio"], dental: [], photographer: [] },
   },
   modern: {
     label: "Modern",
     blurb: "One sharp sans, a split hero with a board or a fact block beside the headline. Opens on what is taught.",
-    themes: { school: ["modern-campus", "metro", "atlas"], coaching: ["ledger", "signal", "marks", "podium", "timetable"], dental: [] },
+    themes: { school: ["modern-campus", "metro", "atlas"], coaching: ["ledger", "signal", "marks", "podium", "timetable"], dental: [], photographer: [] },
   },
   warm: {
     label: "Warm",
     blurb: "Their own colour full bleed, rounder corners, and people before figures. Reads like a neighbourhood place.",
-    themes: { school: ["bright", "riverside", "aangan", "crayon"], coaching: ["studio", "courtyard"], dental: [] },
+    themes: { school: ["bright", "riverside", "aangan", "crayon"], coaching: ["studio", "courtyard"], dental: [], photographer: [] },
   },
   luxury: {
     label: "Luxury",
     blurb: "A bright room under a cream veil, a serif headline with gold accent words, pill buttons. Reads like a studio.",
-    themes: { school: [], coaching: [], dental: ["ivory"] },
+    themes: { school: [], coaching: [], dental: ["ivory"], photographer: [] },
   },
   clinical: {
     label: "Clinical",
     blurb: "Split hero with the next free slot beside the headline, navy and teal, clear cards. Reads like a well run clinic.",
-    themes: { school: [], coaching: [], dental: ["haven", "meridian", "mint", "sprout"] },
+    themes: { school: [], coaching: [], dental: ["haven", "meridian", "mint", "sprout"], photographer: [] },
   },
   calm: {
     label: "Calm",
     blurb: "Deep teal full bleed, quiet light type, hairlines and larger text. Reads like a place for serious treatment.",
-    themes: { school: [], coaching: [], dental: ["anchor", "harbour"] },
+    themes: { school: [], coaching: [], dental: ["anchor", "harbour"], photographer: [] },
   },
 } as const satisfies Record<DesignFamily, FamilyDefinition>;
 
