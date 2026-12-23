@@ -15,7 +15,7 @@
  * without its setup fee and its 12-month term (monthlyLine() + termLine()).
  */
 
-export type WebsitePageId = "hub" | "dental-clinic" | "school" | "coaching-institute" | "gym" | "salon" | "899-per-month";
+export type WebsitePageId = "hub" | "dental-clinic" | "school" | "coaching-institute" | "gym" | "salon" | "wedding-photographer"|"899-per-month";
 
 export interface TextItem {
   title: string;
