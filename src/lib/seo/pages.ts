@@ -173,7 +173,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     h1: "A salon website with services, prices and easy booking",
     crumb: "Salon website",
   },
-  "/websites/899-per-month": {
+  "/websites/wedding-photographer": {     title: `Wedding Photographer Website, from ${inr(ONE_TIME.website.min)} | Ideovent`,     description: `Wedding photographer website with portfolio, reels and packages, ${bandRange(ONE_TIME.website)} or ${websiteMonthly}. Free sample.`,     h1: "A wedding photographer website with portfolio, reels and packages",     crumb: "Wedding photographer website",   },   "/websites/899-per-month": {
     title: `Website for ${inr(starter.monthly)}/month + ${inr(starter.setup)} Setup, ${starter.months} Months | Ideovent`,
     description: `Business website on a ${termLine(starter)}: ${monthlyLine(starter)}. Hosting, SSL, a WhatsApp button and ${starter.changesPerMonth} changes a month. First year ${inr(firstYearTotal(starter))} in all.`,
     h1: `Website for ${monthlyLine(starter)}, ${termLine(starter)}`,
