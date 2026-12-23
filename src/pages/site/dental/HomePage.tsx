@@ -54,7 +54,7 @@ export default function HomePage({ site, ctx }: SitePageProps) {
         <TechSection />
         <ReviewsSection tone="tint" />
         <FeesSection />
-        <InternationalBand />
+        <InternationalBand /> <SterilisationSection /> <EmergencySection /> <FaqSection />
       </>
     );
   } else if (family === "calm") {
@@ -73,7 +73,7 @@ export default function HomePage({ site, ctx }: SitePageProps) {
         <FeesSection />
         {chain && <PlansSection />}
         <PointsSection points={d.corporate} eyebrow={H.corporateEyebrow} title={H.corporateTitle} />
-        <InternationalBand />
+        <InternationalBand /> <SterilisationSection /> <EmergencySection />
         <FaqSection />
       </>
     );
@@ -86,7 +86,7 @@ export default function HomePage({ site, ctx }: SitePageProps) {
         <RoomsSection />
         <ComfortSection />
         <ReviewsSection tone="plain" parents />
-        <FirstAidSection />
+        <FirstAidSection /> <SterilisationSection />
         <FaqSection tone="tint" />
       </>
     );
