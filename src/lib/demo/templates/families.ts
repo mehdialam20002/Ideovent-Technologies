@@ -103,7 +103,7 @@ export const DESIGN_FAMILY_IDS: DesignFamily[] = ["classic", "modern", "warm", "
 export const KIND_FAMILY_IDS: Record<DemoKind, DesignFamily[]> = {
   school: ["classic", "modern", "warm"],
   coaching: ["classic", "modern", "warm"],
-  dental: ["luxury", "clinical", "calm"],
+  dental: ["luxury", "clinical", "calm"], photographer: ["luxury"],
 };
 
 interface FamilyDefinition {
