@@ -153,7 +153,7 @@ export const DUPLICATE_POLICY = {
   govExams: "keep", olympiad: "keep", feesPolicy: "keep", sectionPhotos: "keep",
   /* Kept and renamed like everything else, then its contact parts are
      cleared by clearedDental below. */
-  dental: "keep",
+  dental: "keep", photographer: "keep",
 } as const satisfies Record<keyof DemoSite, DuplicateRule>;
 
 /** Every field under a rule, for the test and for anybody reading the table. */
