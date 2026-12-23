@@ -25,3 +25,11 @@ Template notes for a wedding photographer / studio website and its free sample h
 - Any Ideovent pricing shown on the marketing page comes from `src/lib/pricing.ts` (`pricing.ts`) — never hard-code a price that lives there.
 - Reels autoplay muted only, with tap to pause and a visible mute button; respect visitors who prefer reduced motion.
 - Send the sample link after a delay of about two hours, and show the owner the draft before anything goes live.
+
+Code: `src/lib/demo/templates/photographer/` (types, w1 template, createPhotographerDemo). Admin wiring steps are in its README.
+
+## Design system (researched Dec 2026)
+- Fonts: Cormorant Garamond / Playfair Display display serif + Inter body, two typefaces max, body >=16px, line-height 1.6, italic accent words.
+- Colors: ivory #FAF6EF, cream #FDF5ED, maroon #5C1A24, oxblood #420000, gold #B08D4C, taupe #6B4A44, rose dust #D4BFB9, night #0F1015. Adjacent sections never share a ground.
+- Sections added: statement line, services (Weddings/Engagements/Pre-wedding/Destination), love notes (real only), destinations, Instagram strip. Removed: generic stats/testimonial blocks (fake-proof risk).
+- UX: sticky Check-your-date, thumb-reach nav, edge-to-edge mobile photos, lazy gallery, gentle fade-up, reduced-motion off switch. Tokens in src/lib/demo/templates/photographer/design.ts.
