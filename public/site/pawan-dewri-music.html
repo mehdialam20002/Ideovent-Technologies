@@ -195,6 +195,34 @@ header{
 .price-note{margin-top:24px;color:var(--muted);font-size:.96rem;text-align:center}
 .price-note b{color:var(--ink)}
 
+/* offer strip (header ke just neeche) + offer box (pricing ke neeche) */
+.offer-strip{background:var(--wine-dark);color:#f3e7e4;padding:10px 0;font-size:.95rem}
+.offer-strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;text-align:center}
+.offer-strip p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px}
+.offer-label{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#e8cfa5}
+.offer-strip a{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.offer-strip a:hover{color:#e8cfa5}
+.offer-box{
+  position:relative;margin-top:30px;background:var(--wine-soft);
+  border:1px solid #d9bd93;border-radius:10px;padding:32px 36px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 34px;
+}
+.offer-box::before{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(169,138,91,.4);
+  border-radius:6px;pointer-events:none;
+}
+.offer-box .tag{font-size:.74rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+.offer-box h3{font-size:1.6rem;margin:8px 0 8px}
+.offer-box h3 em{font-style:italic;color:var(--wine)}
+.offer-box p{color:var(--muted);font-size:.99rem;max-width:580px}
+.offer-box .btn{flex:none;position:relative}
+@media(max-width:640px){
+  .offer-box{padding:28px 26px}
+  .offer-box .btn{width:100%}
+}
+/* offer band karna ho to block par hidden attribute laga dein */
+.offer-strip[hidden],.offer-box[hidden]{display:none!important}
+
 /* classes */
 .class-grid{display:grid;gap:24px;margin-top:44px}
 @media(min-width:861px){.class-grid{grid-template-columns:repeat(2,1fr)}}
@@ -427,6 +455,21 @@ footer{background:#241a17;color:#cdbcae;padding:64px 0 38px}
   </nav>
 </header>
 
+<!-- ============================================================
+     OFFER STRIP — header ke just neeche wali patli patti.
+     Offer ka text badalna ho to neeche wali do line edit karein.
+     Offer band karna ho to <div class="offer-strip" hidden> kar dein
+     ya ye poora block delete kar dein. (Neeche pricing wala
+     OFFER BOX bhi isi tarah alag se band ho sakta hai.)
+     ============================================================ -->
+<div class="offer-strip">
+  <div class="wrap offer-strip-in">
+    <p><span class="offer-label">Special Offer</span> Abhi booking par khaas offer chal raha hai.</p>
+    <a href="https://wa.me/917982240042?text=Hello%2C%20abhi%20jo%20special%20offer%20chal%20raha%20hai%2C%20uski%20details%20bataiye." target="_blank" rel="noopener">Details WhatsApp par poochhein →</a>
+  </div>
+</div>
+<!-- /OFFER STRIP -->
+
 <main id="home">
 
 <!-- HERO -->
@@ -545,6 +588,22 @@ footer{background:#241a17;color:#cdbcae;padding:64px 0 38px}
         <a class="btn btn-light" href="https://wa.me/917982240042?text=Hello%2C%20I%20want%20to%20book%20the%20studio%20with%20instructor%20at%20%E2%82%B9500%20per%20hour.%20Please%20share%20available%20time%20slots." target="_blank" rel="noopener">Book with Instructor — ₹500/hr</a>
       </article>
     </div>
+    <!-- ============================================================
+         OFFER BOX — pricing cards ke just neeche.
+         Offer ka text badalna ho to heading aur paragraph edit karein.
+         Offer band karna ho to <div class="offer-box" hidden> kar dein
+         ya ye poora block delete kar dein.
+         ============================================================ -->
+    <div class="offer-box">
+      <div>
+        <span class="tag">Special Offer</span>
+        <h3>Abhi booking par <em>khaas offer</em> chal raha hai</h3>
+        <p>Studio booking aur music classes par samay-samay par special offers aate rehte hain. Aaj ka offer kya hai, ye jaanne ke liye WhatsApp par message karein — hum turant bata denge.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/917982240042?text=Hello%2C%20abhi%20jo%20special%20offer%20chal%20raha%20hai%2C%20uski%20details%20bataiye." target="_blank" rel="noopener">WhatsApp par Offer Poochhein</a>
+    </div>
+    <!-- /OFFER BOX -->
+
     <p class="price-note"><b>2 songs ke liye walk-in chalega</b> — phir bhi aane se pehle WhatsApp par timing confirm kar lena behtar hai. Hourly booking ke liye advance booking recommended hai — <a href="https://wa.me/917982240042" target="_blank" rel="noopener" style="color:var(--wine);font-weight:700;text-decoration:underline">79822 40042</a></p>
   </div>
 </section>
