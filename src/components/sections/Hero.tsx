@@ -143,7 +143,7 @@ export default function Hero() {
     // site-wide stack falls back to Segoe UI, about 8% narrower than Inter, so
     // the sentence and the facts row each gained a line when Inter arrived and
     // pushed the buttons down (measured at 360 to 768px).
-    <section ref={sectionRef} className="bg-white text-[#0b1f4a] pb-14 pt-[8.5rem] [font-family:Inter,'Inter_Fallback',ui-sans-serif,system-ui,sans-serif] sm:pt-36 md:pb-20 lg:pt-40">
+    <section ref={sectionRef} className="bg-white text-[#081738] pb-14 pt-[8.5rem] [font-family:Inter,'Inter_Fallback',ui-sans-serif,system-ui,sans-serif] sm:pt-36 md:pb-20 lg:pt-40">
       {/* Text first in the DOM (a screen reader reads h1, sub, buttons, then the
           facts). From 1024px the art takes the right column across both rows;
           row 2 absorbs its extra height, so the facts stay 24px under the
@@ -180,9 +180,9 @@ export default function Hero() {
 
         {/* Outside any data-driven key: a CMS store update re-renders the hero
             without remounting the scene. */}
-        <div className="flex flex-col gap-3 [grid-area:art]"><div className="grid grid-cols-3 gap-2" aria-hidden="true"><img src="/home/sample-d1.webp" alt="" fetchPriority="high" className="h-24 w-full rounded-2xl border-2 border-[#0b1f4a] object-cover sm:h-32" /><img src="/home/sample-s3.webp" alt="" loading="lazy" className="mt-4 h-24 w-full rounded-2xl border-2 border-white object-cover shadow-lg sm:h-32" /><img src="/home/sample-c3.webp" alt="" loading="lazy" className="h-24 w-full rounded-2xl border-2 border-[#0b1f4a] object-cover sm:h-32" /></div><HeroSceneBoundary>
+        <div className="flex flex-col gap-3 [grid-area:art]"><div className="grid grid-cols-3 gap-2" aria-hidden="true"><img src="/home/sample-d1-family-dental.webp" alt="" fetchPriority="high" className="h-24 w-full rounded-2xl border-2 border-[#081738] object-cover sm:h-32" /><img src="/home/sample-s3-school.webp" alt="" loading="lazy" className="mt-4 h-24 w-full rounded-2xl border-2 border-white object-cover shadow-lg sm:h-32" /><img src="/home/sample-c3-coaching.webp" alt="" loading="lazy" className="h-24 w-full rounded-2xl border-2 border-[#081738] object-cover sm:h-32" /></div><HeroSceneBoundary>
           <HeroScene sectionRef={sectionRef} className="w-full" />
-        </HeroSceneBoundary><div className="rounded-3xl border-2 border-[#0b1f4a] bg-white p-4 text-[#0b1f4a] shadow-[8px_8px_0_#0b1f4a] sm:p-5"><p className="mb-3 text-lg font-semibold">Get a free website check</p><Suspense fallback={null}><HeroForm /></Suspense></div></div>
+        </HeroSceneBoundary><div className="rounded-3xl border-2 border-[#081738] bg-white p-4 text-[#081738] shadow-[8px_8px_0_#081738] sm:p-5"><p className="mb-3 text-lg font-semibold">Get a free website check</p><Suspense fallback={null}><HeroForm /></Suspense></div></div>
 
         {/* One line of facts, run as text. Each dot is glued to the fact before
             it and a short fact never breaks inside itself, so when the row
