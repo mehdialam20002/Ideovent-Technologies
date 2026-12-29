@@ -53,7 +53,7 @@ export default function Footer() {
 .join(", ");
 
   return (
-    <footer className="relative mt-10 border-t border-border bg-card/30">
+    <footer className="relative mt-10 border-t-4 border-white bg-[#081738] text-white">
       <div className="container-page section !pb-10">
         {/* CTA band */}
         <div className="relative mb-16 overflow-hidden rounded-[2rem] border border-border bg-background p-8 md:p-14 bg-spotlight">
