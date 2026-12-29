@@ -4,7 +4,7 @@ import { getStore, sortByOrder } from "./store";
 import { ContentLoader, covers, getLoader, type ContentSnapshot } from "./loader";
 import { publicReader } from "./publicRead";
 import { ROW_COLLECTIONS, currentPath, needsFor, type ContentKey, type RowCollection } from "./scope";
-import { isCrmHost } from "@/lib/host";
+import { isCrmHost } from "@/lib/host";import { seedPosts } from "./seed";
 
 interface CmsActions {
   saveDoc: (col: CollectionKey, doc: BaseDoc & Record<string, any>) => Promise<void>;
@@ -209,7 +209,7 @@ export function useContent(): ContentData {
 export function useCollection<K extends CollectionKey>(key: K): ContentData[K] {
   const { data } = useCms();
   useAskFor(key);
-  return useMemo(() => sortByOrder(data[key] as BaseDoc[]) as ContentData[K], [data, key]);
+  return useMemo(() => sortByOrder((key === "posts" ? [...(data[key] as any[]), ...seedPosts.filter((s: any) => !(data[key] as any[]).some((p: any) => p.slug === s.slug))] : data[key]) as BaseDoc[]) as ContentData[K], [data, key]);
 }
 
 /** A singleton object. */
