@@ -1,6 +1,6 @@
 import {useRef} from "react"; import {HeroScene,HeroSceneBoundary} from "./hero/scene/HeroScene"; const WA="https://wa.me/917761921786?text=Hi%20Ideovent%2C%20I%20want%20a%20free%20website%20sample";
 export default function Hero(){const sectionRef=useRef<HTMLElement>(null);return(<section className="relative overflow-hidden bg-white pt-24 lg:pt-28">
-<div aria-hidden className="absolute right-0 top-0 hidden h-full w-[47%] bg-[#081738] lg:block" style={{borderRadius:"0 0 0 55% / 0 0 0 18%"}}/>
+<div aria-hidden className="absolute right-0 top-[76px] hidden h-[calc(100%-76px)] w-[47%] bg-[#081738] lg:block" style={{borderRadius:"0 0 0 55% / 0 0 0 18%"}}/>
 <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-12 sm:px-8 lg:grid-cols-2 lg:pb-16">
 <div>
 <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-[#081738]"><span className="h-2 w-2 rounded-full bg-green-500"/>Free sample first · Saket, New Delhi</span>
