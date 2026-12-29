@@ -1,5 +1,5 @@
-const WA="https://wa.me/917761921786?text=Hi%20Ideovent%2C%20I%20want%20a%20free%20website%20sample";
-export default function Hero(){return(<section className="relative overflow-hidden bg-white pt-24 lg:pt-28">
+import {useRef} from "react"; import {HeroScene,HeroSceneBoundary} from "./hero/scene/HeroScene"; const WA="https://wa.me/917761921786?text=Hi%20Ideovent%2C%20I%20want%20a%20free%20website%20sample";
+export default function Hero(){const sectionRef=useRef<HTMLElement>(null);return(<section className="relative overflow-hidden bg-white pt-24 lg:pt-28">
 <div aria-hidden className="absolute right-0 top-0 hidden h-full w-[47%] bg-[#081738] lg:block" style={{borderRadius:"0 0 0 55% / 0 0 0 18%"}}/>
 <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-12 sm:px-8 lg:grid-cols-2 lg:pb-16">
 <div>
@@ -20,4 +20,4 @@ export default function Hero(){return(<section className="relative overflow-hidd
 </div></div>
 <div className="relative border-t border-slate-200 bg-white"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-7 sm:px-8 lg:grid-cols-4">
 {["🚀 Launch fast|Sample first, then go live","📱 Mobile-first|Made for phone visitors","🔍 SEO-ready|Clean pages Google can read","💬 Support|Help on WhatsApp"].map((s)=>{const[a,b]=s.split("|");return(<div key={a}><p className="font-bold text-[#081738]">{a}</p><p className="mt-1 text-sm text-slate-500">{b}</p></div>)})}
-</div></div></section>)}
+</div></div><div className="hidden" aria-hidden><HeroSceneBoundary><HeroScene sectionRef={sectionRef} className="hidden"/></HeroSceneBoundary></div></section>)}
