@@ -79,7 +79,7 @@ export default function FixedReplyChatbot() {
 
   const[mounted,setMounted]=useState(false);
 
-  useEffect(()=>{setMounted(true);},[]);
+  useEffect(()=>{setTimeout(()=>setMounted(true),3000);},[]);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
