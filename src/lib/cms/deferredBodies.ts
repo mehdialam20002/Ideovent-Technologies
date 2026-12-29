@@ -28,7 +28,7 @@ export interface DeferredBodies {
   legal: Record<LegalKind, string>;
 }
 
-let pending: Promise<DeferredBodies> | null = null;
+import { seedPosts } from "./seed"; let pending: Promise<DeferredBodies> | null = null;
 
 /** Fetch (once) the blog and legal bodies. Subsequent calls share the promise. */
 export function loadDeferredBodies(): Promise<DeferredBodies> {
@@ -63,7 +63,7 @@ export function loadDeferredBodies(): Promise<DeferredBodies> {
 export function fillDeferredBodies(data: ContentData, bodies: DeferredBodies): ContentData {
   let changed = false;
 
-  const posts = data.posts.map((post) => {
+  const posts = [...data.posts, ...seedPosts.filter((s: any) => !data.posts.some((p: any) => p.slug === s.slug))].map((post) => {
     if (post.body) return post;
     const body = bodies.posts[post.id];
     if (!body) return post;
