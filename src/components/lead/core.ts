@@ -232,7 +232,7 @@ export function rememberLeadSent(): void {
 
 export const LEAD_POPUP_DEFAULTS = {
   enabled: true,
-  delaySeconds: 60,
+  delaySeconds: 45,
   // Keep identical to settings.leadPopup in src/lib/cms/seed.ts.
   heading: "Want to know what your customers see on your site?",
   subheading: "Leave your website address and number. We check it on a phone and reply on WhatsApp with what we found. Free.",
@@ -254,7 +254,7 @@ const POPUP_PATHS = [
   /^\/services(\/[^/]+)?\/?$/,
   /^\/work(\/[^/]+)?\/?$/,
   /^\/blogs?(\/[^/]+)?\/?$/,
-  /^\/pricing\/?$/,
+
   /^\/faq\/?$/,
   /^\/eduflow\/?$/,
 ];
