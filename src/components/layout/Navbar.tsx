@@ -398,7 +398,7 @@ export default function Navbar() {
             aria-label={`${settings.siteName}, home`}
             aria-current={pathname === "/" ? "page" : undefined}
             onFocus={() => setOpenKey(null)}><span className="order-2 text-xl font-extrabold tracking-tight text-[#081738]">Ideovent</span>
-          >
+        
             {/*
               THE MARK ALONE, AT A SIZE ITS OWN BRAND BOOK ALLOWS.
 
