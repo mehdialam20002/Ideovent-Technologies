@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSingleton } from "@/lib/cms/context";
 import { CtaButton } from "@/components/ui/cta-button";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+
 import { useResolvedNav, type ResolvedNavItem } from "./navPanels";
 
 /**
@@ -397,7 +397,7 @@ export default function Navbar() {
             className="flex items-center gap-2.5 rounded-full transition-opacity hover:opacity-80 active:opacity-60"
             aria-label={`${settings.siteName}, home`}
             aria-current={pathname === "/" ? "page" : undefined}
-            onFocus={() => setOpenKey(null)}><span className="order-2 text-xl font-extrabold tracking-tight text-[#081738]">Ideovent</span>
+            onFocus={() => setOpenKey(null)}>
         
             {/*
               THE MARK ALONE, AT A SIZE ITS OWN BRAND BOOK ALLOWS.
