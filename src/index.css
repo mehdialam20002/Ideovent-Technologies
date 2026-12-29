@@ -1426,3 +1426,10 @@ footer a{color:#dbe7ff}footer a:hover{color:#fff;text-decoration:underline}
 a img,article img{background:linear-gradient(135deg,#081738,#dbe7ff)}
 
 
+
+header{background:#fff!important;box-shadow:0 1px 0 rgba(8,23,56,.08)}
+header a img{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+a img,article img{background:transparent}
+
+
+
