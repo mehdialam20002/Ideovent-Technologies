@@ -1414,3 +1414,15 @@
   #main > section:not(:first-child),
   #main + footer { content-visibility: visible; }
 }
+
+/* Audit Dec 2026: navy/white design 1 across pages; logo unchanged. */
+body{background:#fff;color:#081738}
+#main>section:first-child{background:linear-gradient(180deg,#fff,#eef3fb)}
+footer{background:#081738!important;color:#fff}
+footer a{color:#dbe7ff}footer a:hover{color:#fff;text-decoration:underline}
+@media(max-width:767px){footer nav{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
+
+@media(max-width:767px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+a img,article img{background:linear-gradient(135deg,#081738,#dbe7ff)}
+
+
