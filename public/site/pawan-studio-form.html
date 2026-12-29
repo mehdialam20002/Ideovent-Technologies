@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pawan Studio — Website Details Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef3ee; --ink:#17211a; --muted:#5d6b60;
+  --line:#dce5dc; --brand:#14532d; --brand2:#1b7a43; --accent:#d97706; --accent-soft:#fef3c7;
+  --wa:#128c4a; --wa-dark:#0d6e39; --error:#b42318; --radius:14px;
+  --shadow:0 1px 2px rgba(23,33,26,.05),0 8px 24px rgba(23,33,26,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101612;--surface:#18201a;--surface2:#1e2a21;--ink:#edf3ee;--muted:#a7b5aa;--line:#2b3a2f;--brand:#4ade80;--brand2:#22c55e;--accent:#fbbf24;--accent-soft:#33270a;--wa:#1faa55;--wa-dark:#178a44;--error:#f97066;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--brand);color:#fff;padding:28px 0 24px}
+@media (prefers-color-scheme:dark){header{background:#0d2b18}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;opacity:.88;max-width:34em}
+.known{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.known span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+main{padding:20px 0 8px}
+.note{background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14.5px;margin-bottom:18px}
+.note strong{color:var(--ink)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:16px}
+.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surface2);color:var(--brand);font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:2px}
+h2{font-size:19px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 14px 42px}
+label{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px}
+label .hint{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=tel],input[type=email],textarea,select{
+  width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:16px;outline:none;transition:border-color .15s, box-shadow .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 22%,transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.choices{display:grid;gap:10px;margin-top:4px}
+.choice{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;margin:0;font-weight:600;min-height:52px;transition:border-color .15s,background .15s}
+.choice input{width:20px;height:20px;accent-color:var(--brand2);flex:0 0 auto;margin:0}
+.choice small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.choice:has(input:checked){border-color:var(--brand2);background:var(--surface2)}
+.choice:active{transform:scale(.995)}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.pill[aria-pressed=true]{background:#14532d;border-color:#22c55e;color:#d1fae5}}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:0 0 auto}
+.err{color:var(--error);font-size:14px;font-weight:600;margin:10px 0 0;display:none}
+.err.show{display:block}
+footer{color:var(--muted);font-size:13.5px;padding:6px 0 10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:10}
+.bar-in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar p{margin:0;font-size:13px;color:var(--muted);flex:1}
+@media(max-width:560px){.bar p{display:none}}
+.submit{flex:1;min-height:54px;border:0;border-radius:12px;background:var(--wa);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .1s}
+.submit:hover{background:var(--wa-dark)}
+.submit:active{transform:scale(.985)}
+.submit svg{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Website Details Form</p>
+    <h1>Pawan Studio</h1>
+    <p>Hi Pawan, website ke liye bas ye chhota sa form bhar dijiye. 2 minute lagega. Jo details humein pehle se pata hain, wo bhari hui hain — galat ho to badal dijiye.</p>
+    <div class="known" aria-label="Known details">
+      <span>Guitar</span><span>Keyboard</span><span>Ukulele</span><span>Vocal</span>
+      <span>Group + Individual</span><span>Offline + Online</span><span>Sector 24, Rohini</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note"><strong>Kaise bhejein?</strong> Form bhar ke neeche green button dabaiye. WhatsApp khul jayega, saari details message me ready hongi — bas <strong>Send</strong> dabana hai.</div>
+
+  <form id="form" novalidate>
+  <!-- 1 Domain -->
+  <section id="sec-domain">
+    <div class="sec-head"><span class="num">1</span><h2>Domain kaun sa chahiye?</h2></div>
+    <p class="sub">Website ka naam inme se ek choose kijiye.</p>
+    <div class="choices" role="radiogroup" aria-label="Domain choice">
+      <label class="choice"><input type="radio" name="domain" value="pawanstudiomusic.in"><span>pawanstudiomusic.in<small>.in domain</small></span></label>
+      <label class="choice"><input type="radio" name="domain" value="thepawanstudio.in"><span>thepawanstudio.in<small>.in domain</small></span></label>
+      <label class="choice"><input type="radio" name="domain" value="pawanstudiorohini.in"><span>pawanstudiorohini.in<small>.in domain</small></span></label>
+      <label class="choice"><input type="radio" name="domain" value="pawanstudiomusic.com"><span>pawanstudiomusic.com<small>.com domain</small></span></label>
+      <label class="choice"><input type="radio" name="domain" value="thepawanstudio.com"><span>thepawanstudio.com<small>.com domain</small></span></label>
+    </div>
+    <p class="err" id="domainErr">Please ek domain choose kijiye.</p>
+    <label for="domainOther">Koi aur naam pasand hai? <span class="hint">(optional)</span></label>
+    <input type="text" id="domainOther" placeholder="e.g. pawanmusicclasses.in" autocomplete="off">
+  </section>
+
+  <!-- 2 Address & timings -->
+  <section>
+    <div class="sec-head"><span class="num">2</span><h2>Address aur timings</h2></div>
+    <p class="sub">Poora address website par dikhega, taaki students aasani se pahunch sakein.</p>
+    <label for="address">Poora address</label>
+    <textarea id="address" placeholder="Shop / house no., street, area, landmark, PIN code">Sector 24, Rohini, Delhi</textarea>
+    <div class="grid2">
+      <div>
+        <label for="days">Kaun se din khula hai?</label>
+        <input type="text" id="days" placeholder="e.g. Monday to Saturday">
+      </div>
+      <div>
+        <label for="timings">Timing kya hai?</label>
+        <input type="text" id="timings" placeholder="e.g. 10 AM – 8 PM">
+      </div>
+    </div>
+    <label for="phone">Website par kaun sa number dikhayein? <span class="hint">(call + WhatsApp)</span></label>
+    <input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+  </section>
+
+  <!-- 3 Fees -->
+  <section>
+    <div class="sec-head"><span class="num">3</span><h2>Fees kitni hai?</h2></div>
+    <p class="sub">Jo fees website par dikhani hai wahi likhiye. Nahi dikhani to khaali chhod dijiye, hum &ldquo;Call for fees&rdquo; likh denge.</p>
+    <div class="grid2">
+      <div><label for="feeGuitar">Guitar class</label><input type="text" id="feeGuitar" placeholder="e.g. Rs 1,500 / month"></div>
+      <div><label for="feeKeyboard">Keyboard class</label><input type="text" id="feeKeyboard" placeholder="e.g. Rs 1,500 / month"></div>
+      <div><label for="feeUkulele">Ukulele class</label><input type="text" id="feeUkulele" placeholder="e.g. Rs 1,200 / month"></div>
+      <div><label for="feeVocal">Vocal / singing class</label><input type="text" id="feeVocal" placeholder="e.g. Rs 1,500 / month"></div>
+      <div><label for="feeKaraoke">Karaoke practice <span class="hint">(per hour)</span></label><input type="text" id="feeKaraoke" placeholder="e.g. Rs 300 / hour"></div>
+      <div><label for="feePerformance">Performance booking <span class="hint">(solo / duo)</span></label><input type="text" id="feePerformance" placeholder="e.g. Rs 5,000 se shuru"></div>
+    </div>
+    <label>Home tuition bhi hai?</label>
+    <div class="pills" id="homeTuition" role="group" aria-label="Home tuition">
+      <button type="button" class="pill" aria-pressed="true" data-v="Haan, home tuition hai">Haan, hai</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Nahi, home tuition nahi hai">Nahi hai</button>
+    </div>
+  </section>
+
+  <!-- 4 Trial & age -->
+  <section>
+    <div class="sec-head"><span class="num">4</span><h2>Trial class aur age</h2></div>
+    <p class="sub">Naye students ke liye ye jaankari bahut kaam ki hoti hai.</p>
+    <label>Trial class milti hai?</label>
+    <div class="pills" id="trial" role="group" aria-label="Trial class">
+      <button type="button" class="pill" aria-pressed="false" data-v="Free trial class hai">Free trial hai</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Paid trial class hai">Paid trial hai</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Trial class nahi hai">Trial nahi hai</button>
+    </div>
+    <label for="trialDetail">Trial ki detail <span class="hint">(kitni der, kaise book karein)</span></label>
+    <input type="text" id="trialDetail" placeholder="e.g. 30 minute free demo, WhatsApp par book karein">
+    <label for="age">Kis age ke students lete hain?</label>
+    <input type="text" id="age" placeholder="e.g. 5 saal se upar, bachche aur bade dono">
+  </section>
+
+  <!-- 5 About -->
+  <section>
+    <div class="sec-head"><span class="num">5</span><h2>Apne baare me</h2></div>
+    <p class="sub">Ye website ke &ldquo;About&rdquo; section me aayega.</p>
+    <label for="experience">Kitne saal ka experience hai?</label>
+    <input type="text" id="experience" placeholder="e.g. 8 saal se sikha raha hoon">
+    <label for="about">Apne aur studio ke baare me 2–3 line</label>
+    <textarea id="about">Pawan Studio me Guitar, Keyboard, Ukulele aur Vocal ki classes hoti hain — group aur individual, offline aur online dono. Yahan karaoke studio me singing practice bhi hoti hai, aur solo / duo performance (guitar + karaoke) ke liye booking bhi milti hai.</textarea>
+    <label for="youtube">YouTube / Instagram link</label>
+    <input type="text" id="youtube" value="YouTube: @dewripawan" autocomplete="off">
+  </section>
+
+  <!-- 6 Logo & photos -->
+  <section>
+    <div class="sec-head"><span class="num">6</span><h2>Logo aur photos</h2></div>
+    <p class="sub">Photo bhejni nahi hai abhi — form ke baad WhatsApp par bhej dijiyega.</p>
+    <label>Studio ka logo hai?</label>
+    <div class="pills" id="logo" role="group" aria-label="Logo">
+      <button type="button" class="pill" aria-pressed="false" data-v="Logo hai, WhatsApp par bhej dunga">Haan, bhej dunga</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Logo nahi hai, bana dijiye">Nahi hai, bana dijiye</button>
+    </div>
+    <label>Instagram ki photos / videos website par use kar sakte hain?</label>
+    <div class="pills" id="photoPerm" role="group" aria-label="Photo permission">
+      <button type="button" class="pill" aria-pressed="false" data-v="Haan, Instagram photos/videos use kar sakte hain">Haan, use kar sakte hain</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Nahi, main nayi photos bhejunga">Nahi, main bhejunga</button>
+    </div>
+  </section>
+
+  <!-- 7 Enquiry -->
+  <section>
+    <div class="sec-head"><span class="num">7</span><h2>Enquiry kaise aaye?</h2></div>
+    <p class="sub">Students website se aapse kaise contact karein? Ek se zyada choose kar sakte hain.</p>
+    <div class="pills" id="enquiry" role="group" aria-label="Enquiry options">
+      <button type="button" class="pill" aria-pressed="true" data-v="WhatsApp button">WhatsApp button</button>
+      <button type="button" class="pill" aria-pressed="true" data-v="Call button">Call button</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Enquiry form">Enquiry form</button>
+    </div>
+    <label for="email">Email address <span class="hint">(website par dikhane ke liye, optional)</span></label>
+    <input type="email" id="email" inputmode="email" autocomplete="email" placeholder="e.g. pawanstudio@gmail.com">
+  </section>
+
+  <!-- 8 Colour & reference -->
+  <section>
+    <div class="sec-head"><span class="num">8</span><h2>Colour aur pasand</h2></div>
+    <p class="sub">Website kis colour me achhi lagegi?</p>
+    <div class="pills" id="colour" role="group" aria-label="Colour choice">
+      <button type="button" class="pill" aria-pressed="false" data-v="Green"><span class="dot" style="background:#14532d"></span>Green</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Blue"><span class="dot" style="background:#1d4ed8"></span>Blue</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Maroon / Red"><span class="dot" style="background:#7f1d1d"></span>Maroon</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Black + Gold"><span class="dot" style="background:linear-gradient(135deg,#111 55%,#d4af37 55%)"></span>Black + Gold</button>
+      <button type="button" class="pill" aria-pressed="false" data-v="Aap decide kar dijiye">Aap decide kijiye</button>
+    </div>
+    <label for="reference">Koi website pasand hai reference ke liye? <span class="hint">(link ya naam, optional)</span></label>
+    <input type="text" id="reference" placeholder="e.g. kisi music academy ki website">
+    <label for="extra">Aur kuch batana hai?</label>
+    <textarea id="extra" placeholder="Jo bhi website me chahiye, yahan likh dijiye"></textarea>
+  </section>
+  </form>
+
+  <footer>Form bharne ke baad green button dabaiye — details WhatsApp par Ideovent team ko chali jayengi.</footer>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <p>Button dabane par WhatsApp khulega,<br>details ready milengi.</p>
+    <button type="button" class="submit" id="sendBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      WhatsApp par bhejo
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Pill groups: single-select except #enquiry (multi)
+  document.querySelectorAll('.pills').forEach(function(group){
+    var multi = group.id === 'enquiry';
+    group.addEventListener('click', function(e){
+      var btn = e.target.closest('.pill');
+      if(!btn) return;
+      if(multi){
+        btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') !== 'true');
+      } else {
+        group.querySelectorAll('.pill').forEach(function(p){ p.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true');
+      }
+    });
+  });
+
+  function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
+  function pillVal(id){
+    var out=[];
+    document.querySelectorAll('#'+id+' .pill[aria-pressed="true"]').forEach(function(p){ out.push(p.dataset.v); });
+    return out.join(', ');
+  }
+  function line(label, value){ return label + ': ' + (value || '—'); }
+
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    var domainEl = document.querySelector('input[name="domain"]:checked');
+    var err = document.getElementById('domainErr');
+    if(!domainEl && !val('domainOther')){
+      err.classList.add('show');
+      document.getElementById('sec-domain').scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    err.classList.remove('show');
+    var domain = domainEl ? domainEl.value : '';
+    if(val('domainOther')) domain = (domain ? domain + ' (dusra option: ' + val('domainOther') + ')' : val('domainOther'));
+
+    var msg = [
+      'Hi, main Pawan (Pawan Studio). Website ki details bhej raha hoon:',
+      '',
+      line('1. Domain', domain),
+      '',
+      line('2. Address', val('address')),
+      line('   Khula din', val('days')),
+      line('   Timing', val('timings')),
+      line('   Website number', val('phone')),
+      '',
+      '3. Fees:',
+      line('   Guitar', val('feeGuitar')),
+      line('   Keyboard', val('feeKeyboard')),
+      line('   Ukulele', val('feeUkulele')),
+      line('   Vocal', val('feeVocal')),
+      line('   Karaoke practice', val('feeKaraoke')),
+      line('   Performance booking', val('feePerformance')),
+      line('   Home tuition', pillVal('homeTuition')),
+      '',
+      line('4. Trial class', pillVal('trial')),
+      line('   Trial detail', val('trialDetail')),
+      line('   Age group', val('age')),
+      '',
+      line('5. Experience', val('experience')),
+      line('   About', val('about')),
+      line('   YouTube / Instagram', val('youtube')),
+      '',
+      line('6. Logo', pillVal('logo')),
+      line('   Photo permission', pillVal('photoPerm')),
+      '',
+      line('7. Enquiry option', pillVal('enquiry')),
+      line('   Email', val('email')),
+      '',
+      line('8. Colour', pillVal('colour')),
+      line('   Reference website', val('reference')),
+      line('   Aur kuch', val('extra'))
+    ].join('\n');
+
+    window.open('https://wa.me/918797304787?text=' + encodeURIComponent(msg), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
