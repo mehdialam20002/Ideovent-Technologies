@@ -47,7 +47,7 @@ const GLANCE = [
 function PlanCard({ id, onStart }: { id: PlanId; onStart: (c: Choice) => void }) {
   const p = PLANS[id];
   return (
-    <article aria-labelledby={`plan-${id}`} style={id === "starter" ? { border: "2px solid #081738", boxShadow: "8px 8px 0 #081738", background: "#fff" } : undefined} className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 sm:p-8">
+    <article aria-labelledby={`plan-${id}`} style={id === "starter" ? { border: "2px solid #081738", boxShadow: "0 18px 40px rgba(8,23,56,.18)", background: "#fff" } : undefined} className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 sm:p-8">
       <h3 id={`plan-${id}`} className="font-display text-2xl font-semibold">
         {p.name} {id === "starter" && <span className="ml-2 rounded-full bg-[#081738] px-3 py-1 align-middle text-xs font-semibold text-white">Most popular</span>}
       </h3>
