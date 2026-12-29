@@ -107,7 +107,7 @@ export default function Blog() {
                       {/* Decorative: the post title is the visible text of this same link,
                           so a repeated alt makes a screen reader announce the card twice. */}
                       <img
-                        src={featured.coverImage}
+                        src={featured.coverImage || "/home/sample-d1.webp"} onError={(e) => { e.currentTarget.src = "/home/sample-d1.webp"; }}
                         alt=""
                         width={800}
                         height={500}
