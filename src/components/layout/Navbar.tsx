@@ -394,10 +394,10 @@ export default function Navbar() {
         >
           <Link
             to="/"
-            className="flex items-center rounded-full transition-opacity hover:opacity-80 active:opacity-60"
+            className="flex items-center gap-2.5 rounded-full transition-opacity hover:opacity-80 active:opacity-60"
             aria-label={`${settings.siteName}, home`}
             aria-current={pathname === "/" ? "page" : undefined}
-            onFocus={() => setOpenKey(null)}
+            onFocus={() => setOpenKey(null)}><span className="order-2 text-xl font-extrabold tracking-tight text-[#081738]">Ideovent</span>
           >
             {/*
               THE MARK ALONE, AT A SIZE ITS OWN BRAND BOOK ALLOWS.
