@@ -474,3 +474,4 @@ export function AppBody() {
 }
 
 export default App;
+import FixedReplyChatbot from "./components/FixedReplyChatbot";
