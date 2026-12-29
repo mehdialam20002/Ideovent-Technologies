@@ -66,7 +66,7 @@ interface RawPost {
 }
 
 /* Map the legacy public/blogs.json shape → typed BlogPost */
-const seedPosts: BlogPost[] = (rawBlogs as RawPost[]).map((b, i) => ({
+export const seedPosts: BlogPost[] = (rawBlogs as RawPost[]).map((b, i) => ({
   ...(POST_SEO_TITLES[String(b.id ?? i + 1)] ? { seo: { title: POST_SEO_TITLES[String(b.id ?? i + 1)] } } : {}),
   id: String(b.id ?? i + 1),
   title: b.title,
@@ -283,7 +283,7 @@ export const seed: ContentData = {
     // plain on purpose: it interrupts, so it has to be worth the interruption.
     leadPopup: {
       enabled: true,
-      delaySeconds: 60,
+      delaySeconds: 45,
       // Keep identical to LEAD_POPUP_DEFAULTS in components/lead/core.ts.
       heading: "Want to know what your customers see on your site?",
       subheading: "Leave your website address and number. We check it on a phone and reply on WhatsApp with what we found. Free.",
