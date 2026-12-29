@@ -76,6 +76,10 @@ const HIDDEN = ['/admin', '/crm', '/checkout', '/pitch', '/demo', '/site'];
 
 export default function FixedReplyChatbot() {
   const { pathname } = useLocation();
+
+  const[mounted,setMounted]=useState(false);
+
+  useEffect(()=>{setMounted(true);},[]);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -83,7 +87,7 @@ export default function FixedReplyChatbot() {
   const [msgs, setMsgs] = useState<Msg[]>([{ from: 'bot', text: 'Hi! I am the Ideovent assistant. Ask me about website pricing, live samples, services, or tap WhatsApp to talk to our team.' }]);
   const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => { const el = scrollRef.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs, typing, open]);
-  if (HIDDEN.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
+  if (!mounted||HIDDEN.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
 
   const send = (raw: string) => {
     const text = raw.trim();
