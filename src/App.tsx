@@ -9,6 +9,8 @@ import { SiteTheme } from "./AppProviders";
 import Index from "./pages/Index"; // eager: landing page
 
 /*
+
+importFixedReplyChatbotfrom"./components/FixedReplyChatbot";
   THE PUBLIC PAGES ARE LAZY AND PRELOADABLE (3 Oct 2026, perf).
 
   A prerendered page (scripts/prerender-heads.mjs) is hydrated by src/main.tsx,
@@ -465,6 +467,7 @@ export function AppBody() {
       <ContentAfterHydration />
     </SiteTheme>
     </Suspense>
+      {!ON_CRM_HOST&& <FixedReplyChatbot />}
     </RouteErrorBoundary>
   </>
   );
