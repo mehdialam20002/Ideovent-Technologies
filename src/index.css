@@ -1416,8 +1416,6 @@
 }
 
 /* Audit Dec 2026: navy/white design 1 across pages; logo unchanged. */
-body{background:#fff;color:#081738}
-#main>section:first-child{background:linear-gradient(180deg,#fff,#eef3fb)}
 footer{background:#081738!important;color:#fff}
 footer a{color:#dbe7ff}footer a:hover{color:#fff;text-decoration:underline}
 @media(max-width:767px){footer nav{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
@@ -1433,3 +1431,8 @@ a img,article img{background:transparent}
 
 
 
+
+footer p,footer li,footer span,footer div{color:#e8eefc!important}footer h2,footer h3,footer h4,footer strong{color:#fff!important}footer a{color:#fff!important;opacity:1!important}
+label{color:#1e293b!important;font-weight:600}input,textarea,select{color:#0f172a!important}input::placeholder,textarea::placeholder{color:#64748b!important;opacity:1}
+article img,a img{object-fit:cover;object-position:top center}
+@media(max-width:767px){[aria-label*="Chat" i],[aria-label*="chat" i]{bottom:88px!important}dialog,[role=dialog]{max-height:86dvh}}
