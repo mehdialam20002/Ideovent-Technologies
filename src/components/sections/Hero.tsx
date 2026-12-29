@@ -180,7 +180,7 @@ export default function Hero() {
 
         {/* Outside any data-driven key: a CMS store update re-renders the hero
             without remounting the scene. */}
-        <div className="flex flex-col gap-3 [grid-area:art]"><div className="grid grid-cols-3 gap-2" aria-hidden="true"><img src="/home/sample-d1-family-dental.webp" alt="" fetchPriority="high" className="h-24 w-full rounded-2xl border-2 border-[#081738] object-cover sm:h-32" /><img src="/home/sample-s3-school.webp" alt="" loading="lazy" className="mt-4 h-24 w-full rounded-2xl border-2 border-white object-cover shadow-lg sm:h-32" /><img src="/home/sample-c3-coaching.webp" alt="" loading="lazy" className="h-24 w-full rounded-2xl border-2 border-[#081738] object-cover sm:h-32" /></div><HeroSceneBoundary>
+        <div className="flex flex-col gap-3 [grid-area:art]"><div className="grid grid-cols-3 gap-2" aria-hidden="true"><img src="/home/sample-d1-family-dental.webp" alt="" fetchPriority="high" className="h-24 w-full rounded-2xl border-2 border-[#081738] object-cover sm:h-32" /><img src="/home/sample-s3-play-school.webp" alt="" loading="lazy" className="mt-4 h-24 w-full rounded-2xl border-2 border-white object-cover shadow-lg sm:h-32" /><img src="/home/sample-c3-science-coaching.webp" alt="" loading="lazy" className="h-24 w-full rounded-2xl border-2 border-[#081738] object-cover sm:h-32" /></div><HeroSceneBoundary>
           <HeroScene sectionRef={sectionRef} className="w-full" />
         </HeroSceneBoundary><div className="rounded-3xl border-2 border-[#081738] bg-white p-4 text-[#081738] shadow-[8px_8px_0_#081738] sm:p-5"><p className="mb-3 text-lg font-semibold">Get a free website check</p><Suspense fallback={null}><HeroForm /></Suspense></div></div>
 
