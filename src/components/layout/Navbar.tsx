@@ -368,10 +368,10 @@ export default function Navbar() {
       };
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", "pt-2.5")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", "pt-2 min-[761px]:pt-2.5")}>
       <div
         ref={desktopNavRef}
-        className="relative mx-auto w-full max-w-[1144px] px-3"
+        className="relative mx-auto w-full px-2 min-[761px]:px-3"
         onBlur={onDesktopBlur}
         onMouseLeave={() => canHover && scheduleClose()}
       >
@@ -381,12 +381,12 @@ export default function Navbar() {
             // A plain bar once it has a background (1 Oct 2026): rounded-2xl, no
             // drop shadow. A floating glass pill with a shadow was the same
             // template kit the hero dropped (hero brief, section 1).
-            "flex items-center justify-between gap-[18px] rounded-2xl px-[14px] py-2 transition-all duration-300",
+            "flex items-center justify-between gap-2.5 min-[641px]:gap-3.5 min-[1141px]:max-[1280px]:gap-2.5 rounded-[999px] px-4 min-[641px]:px-[max(20px,calc((100%_-_1120px)/2_+_20px))] transition-all duration-300",
             // The HEIGHT follows the scroll only. An open panel gives the bar its
             // solid chrome so the two read as one object, but it must not resize
             // it: at the top of the page that moved the trigger out from under the
             // pointer that had just opened it, and the panel flickered shut again.
-            "h-[74px]",
+            "h-[70px] min-[641px]:h-[82px]",
             scrolled || openKey
               ? "border border-border/80 bg-background/95 backdrop-blur"
               : "border border-transparent"
@@ -444,8 +444,8 @@ export default function Navbar() {
               height={149}
               decoding="async"
               className={cn(
-                "w-auto object-contain transition-all duration-200 dark:brightness-0 dark:invert",
-                "h-12 sm:h-14"
+                "object-contain transition-all duration-200 dark:brightness-0 dark:invert",
+                "h-12 w-12 object-contain min-[561px]:h-14 min-[561px]:w-14 min-[1141px]:max-[1280px]:h-[50px] min-[1141px]:max-[1280px]:w-[50px]"
               )}
             />
           </Link>
@@ -668,7 +668,7 @@ export default function Navbar() {
             transition={{ duration: reduce ? 0 : 0.2 }}
             id="mobile-menu"
             ref={mobilePanelRef}
-            className="mx-auto w-full max-w-[1144px] px-3 lg:hidden"
+            className="mx-auto w-full px-2 min-[761px]:px-3 lg:hidden"
           >
             <div className="mt-2 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl border border-border bg-background/95 p-4 backdrop-blur-xl shadow-xl">
               <ul className="flex flex-col">

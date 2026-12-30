@@ -1445,8 +1445,8 @@ table{display:block;max-width:100%;overflow-x:auto}
 [role="dialog"]{max-width:calc(100vw - 2rem)!important;max-height:calc(100dvh - 2rem);overflow:auto}
 header{border-bottom:0!important;box-shadow:none!important}
 header::after{display:none!important}
-header>div{max-width:72rem!important;margin-inline:auto!important}
-@media(min-width:768px){header>div{min-height:0!important;height:3.75rem!important;padding-top:0!important;padding-bottom:0!important}header img{max-height:2.5rem;width:auto}}
+header>div{margin-inline:auto!important}
+@media(min-width:768px){header>div{padding-top:0!important;padding-bottom:0!important}}
 footer>div:first-child{background:linear-gradient(135deg,#0d265c,#081738)!important;color:#fff!important}
 footer>div:first-child h2{color:#fff!important}
 footer>div:first-child p{color:rgba(255,255,255,.85)!important}
@@ -1473,8 +1473,8 @@ footer>div:first-child h2{color:#081738!important}
 footer>div:first-child p{color:#475569!important}
 footer>div:first-child a[href^="tel:"]{background:#fff!important;border:1px solid #081738!important;color:#081738!important}
 /* Nav pill narrower and shorter, no hard border line. */
-header>div{max-width:min(64rem,calc(100% - 2rem))!important;border:0!important;box-shadow:0 4px 24px rgba(8,23,56,.08)!important}
-@media(min-width:768px){header>div{height:3.5rem!important}}
+header>div{border:0!important;box-shadow:0 4px 24px rgba(8,23,56,.08)!important}
+
 /* Hero mockups inset from the edge and height-capped, still fitted not cropped. */
 section:has(img[src*="sample"])>div:nth-of-type(2){width:100%!important;box-sizing:border-box!important}
 section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2){max-width:34rem!important;margin-inline:auto!important;box-sizing:border-box!important}
@@ -1489,9 +1489,9 @@ footer>div:first-child>div:first-child p{color:#475569!important}
 /* Mobile audit 2026-12-30: pill nav, badge clearance, hero size, bottom-bar contrast. */
 @media(max-width:1023px){
 header{padding-top:.5rem!important;padding-bottom:.5rem!important;background:transparent!important;box-shadow:none!important}
-header>div{max-width:calc(100% - 2.5rem)!important;height:3.25rem!important;min-height:0!important;border-radius:999px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 4px 24px rgba(8,23,56,.14)!important;padding-inline:1rem!important}
-header nav{height:3.25rem!important}
-header a img{max-height:2rem!important;width:auto!important}
+header>div{border-radius:999px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 4px 24px rgba(8,23,56,.14)!important;padding-inline:1rem!important}
+
+
 main>section:first-of-type{padding-top:5.75rem!important}
 main h1,section:has(img[src*="sample"]) h1{font-size:2rem!important;line-height:1.12!important}
 div.fixed.bottom-0:has(>a[href^="tel:"]){background:#081738!important;color:#fff!important;z-index:60!important}
@@ -1512,7 +1512,7 @@ footer>div:first-child>div:nth-child(n+2) h3,footer>div:first-child>div:nth-chil
 @media (max-width:767px){body{padding-bottom:76px}footer{padding-bottom:96px!important}form input,form select,form textarea{font-size:16px!important;min-height:48px}form textarea{min-height:96px}}
 @media (prefers-reduced-motion:no-preference){.motion-safe\:animate-none{animation:none!important}}
 /* 2026-12-30 fixes: visible logos, filled Start, chat header, tighter navy */
-header img[src="/ideovent-mark.svg"]{height:2.75rem!important;width:auto!important;max-height:none!important;filter:drop-shadow(0 0 .4px #081738) drop-shadow(0 0 .4px #081738)}
+header img[src="/ideovent-mark.svg"]{filter:drop-shadow(0 0 .4px #081738) drop-shadow(0 0 .4px #081738)}
 footer img[src="/ideovent-mark.svg"]{filter:brightness(0) invert(1)!important;height:2rem!important;width:auto!important}
 footer a[href="/"] span,footer a[href="/"]{color:#fff!important}
 .start-website-btn{background:#081738!important;color:#fff!important;border:2px solid #081738!important;opacity:1!important;visibility:visible!important}
