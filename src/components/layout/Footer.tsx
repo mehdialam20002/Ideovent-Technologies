@@ -53,10 +53,10 @@ export default function Footer() {
 .join(", ");
 
   return (
-    <footer className="relative mt-10 border-t-4 border-white bg-[#081738] text-white">
-      <div className="container-page section !pb-10">
+    <footer className="relative mt-6 border-t-4 border-white bg-[#081738] text-white">
+      <div className="container-page section !pb-6">
         {/* CTA band */}
-        <div className="relative mb-16 overflow-hidden rounded-[2rem] border border-border bg-background p-8 md:p-14 bg-spotlight">
+        <div className="relative mb-10 overflow-hidden rounded-[2rem] border border-border bg-background p-6 md:p-10 bg-spotlight">
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
               {/* h2, not h3: this is the first heading of the footer landmark and it must
@@ -153,7 +153,7 @@ export default function Footer() {
                   above its bounding-box centre and its perceived centre is
                   slightly higher than the number above.
                 */
-                className="h-6 w-auto -translate-y-[1.5px] object-contain dark:brightness-0 dark:invert"
+                className="h-6 w-auto -translate-y-[1.5px] object-contain brightness-0 invert"
               />
               <span className="font-display text-xl font-semibold tracking-tight">{settings.siteName}</span>
             </Link>

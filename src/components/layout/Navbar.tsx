@@ -445,7 +445,7 @@ export default function Navbar() {
               decoding="async"
               className={cn(
                 "w-auto object-contain transition-all duration-200 dark:brightness-0 dark:invert",
-                scrolled ? "h-8" : "h-9"
+                scrolled ? "h-10" : "h-12"
               )}
             />
           </Link>

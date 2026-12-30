@@ -1511,3 +1511,10 @@ footer>div:first-child>div:nth-child(n+2) a,footer>div:first-child>div:nth-child
 footer>div:first-child>div:nth-child(n+2) h3,footer>div:first-child>div:nth-child(n+2) h2{color:#fff!important}
 @media (max-width:767px){body{padding-bottom:76px}footer{padding-bottom:96px!important}form input,form select,form textarea{font-size:16px!important;min-height:48px}form textarea{min-height:96px}}
 @media (prefers-reduced-motion:no-preference){.motion-safe\:animate-none{animation:none!important}}
+/* 2026-12-30 fixes: visible logos, filled Start, chat header, tighter navy */
+header img[src="/ideovent-mark.svg"]{height:2.75rem!important;width:auto!important;max-height:none!important;filter:drop-shadow(0 0 .4px #081738) drop-shadow(0 0 .4px #081738)}
+footer img[src="/ideovent-mark.svg"]{filter:brightness(0) invert(1)!important;height:2rem!important;width:auto!important}
+footer a[href="/"] span,footer a[href="/"]{color:#fff!important}
+.start-website-btn{background:#081738!important;color:#fff!important;border:2px solid #081738!important;opacity:1!important;visibility:visible!important}
+.ideovent-chat-header,[aria-label="Ideovent chat"] header{background:#0b3d2e!important;color:#fff!important;height:auto!important;min-height:0!important}
+.ideovent-chat-header *{color:#fff!important}

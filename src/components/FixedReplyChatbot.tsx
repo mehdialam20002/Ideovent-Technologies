@@ -78,7 +78,7 @@ export default function FixedReplyChatbot() {
   const { pathname } = useLocation();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { const t = window.setTimeout(() => setMounted(true), 1500); return () => window.clearTimeout(t); }, []);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); useEffect(() => { setOpen(false); }, [pathname]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [chips, setChips] = useState<string[]>(DEFAULT_CHIPS);
@@ -104,14 +104,14 @@ export default function FixedReplyChatbot() {
   return (
     <div className="fixed bottom-24 right-4 z-[9999] md:bottom-4" style={{     fontFamily: 'inherit' }}>
       {open && (
-        <section aria-label="Ideovent chat" style={{ width: 'min(380px, calc(100vw - 24px))', height: 'min(560px, calc(100dvh - 110px))', display: 'flex', flexDirection: 'column', background: '#fff', color: '#10231c', borderRadius: 18, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,.35)', marginBottom: 12, border: '1px solid rgba(0,0,0,.08)' }}>
-          <header style={{ background: '#0b3d2e', color: '#fff', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+        <section aria-label="Ideovent chat" style={{ width: 'min(340px, calc(100vw - 24px))', height: 'min(500px, calc(100dvh - 110px))', display: 'flex', flexDirection: 'column', background: '#fff', color: '#10231c', borderRadius: 18, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,.35)', marginBottom: 12, border: '1px solid rgba(0,0,0,.08)' }}>
+          <div className="ideovent-chat-header" style={{ background: '#0b3d2e', color: '#fff', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
             <div>
               <strong style={{ display: 'block', fontSize: 16 }}>Ideovent Assistant</strong>
               <span style={{ fontSize: 12, opacity: 0.85 }}>Instant fixed replies · Mon–Sat, 9 AM–7 PM IST</span>
             </div>
             <button type="button" aria-label="Close chat" onClick={() => setOpen(false)} style={{ background: 'rgba(255,255,255,.15)', color: '#fff', border: 0, borderRadius: 999, width: 32, height: 32, cursor: 'pointer', fontSize: 16 }}>×</button>
-          </header>
+          </div>
           <div ref={scrollRef} style={{ flex: 1, overflowY: 'auto', padding: 14, background: '#f4f7f5', display: 'flex', flexDirection: 'column', gap: 10 }}>
             {msgs.map((m, i) => (
               <div key={i} style={{ alignSelf: m.from === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%' }}>
