@@ -368,10 +368,10 @@ export default function Navbar() {
       };
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled ? "py-2.5" : "py-4")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", "pt-2.5")}>
       <div
         ref={desktopNavRef}
-        className="container-page relative"
+        className="relative mx-auto w-full max-w-[1144px] px-3"
         onBlur={onDesktopBlur}
         onMouseLeave={() => canHover && scheduleClose()}
       >
@@ -381,12 +381,12 @@ export default function Navbar() {
             // A plain bar once it has a background (1 Oct 2026): rounded-2xl, no
             // drop shadow. A floating glass pill with a shadow was the same
             // template kit the hero dropped (hero brief, section 1).
-            "flex items-center justify-between gap-4 rounded-2xl px-4 pl-5 transition-all duration-300",
+            "flex items-center justify-between gap-[18px] rounded-2xl px-[14px] py-2 transition-all duration-300",
             // The HEIGHT follows the scroll only. An open panel gives the bar its
             // solid chrome so the two read as one object, but it must not resize
             // it: at the top of the page that moved the trigger out from under the
             // pointer that had just opened it, and the panel flickered shut again.
-            scrolled ? "h-16" : "h-20",
+            "h-[74px]",
             scrolled || openKey
               ? "border border-border/80 bg-background/95 backdrop-blur"
               : "border border-transparent"
@@ -445,12 +445,12 @@ export default function Navbar() {
               decoding="async"
               className={cn(
                 "w-auto object-contain transition-all duration-200 dark:brightness-0 dark:invert",
-                scrolled ? "h-10" : "h-12"
+                "h-12 sm:h-14"
               )}
             />
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-4 lg:flex">
             {items.map((entry, index) => {
               const { item, key, panel } = entry;
               const expanded = openKey === key;
@@ -508,7 +508,7 @@ export default function Navbar() {
                       // current-page nav link was the only element on either page that
                       // answered the pointer with nothing at all. The pill itself now
                       // takes the hover and the press, through this group.
-                      "group relative inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200",
+                      "group relative inline-flex items-center gap-1 rounded-full px-0.5 py-1.5 text-[15px] font-medium transition-colors duration-200",
                       "active:bg-muted/80",
                       isActive(item.href) || expanded
                         ? "text-foreground"
@@ -550,7 +550,7 @@ export default function Navbar() {
               {/* Same plain shape as the home hero's buttons (1 Oct 2026, hero
                   brief item 5): no pill, no 40px glow. CtaButton's defaults
                   are overridden here only, through tailwind-merge. */}
-              <CtaButton cta={nav.header.cta} size="default" className="rounded-lg shadow-none" />
+              <CtaButton cta={nav.header.cta} size="default" className="rounded-lg px-[14px] py-[9px] text-[15px] shadow-none" />
             </div>
             <button
               ref={toggleRef}
@@ -668,7 +668,7 @@ export default function Navbar() {
             transition={{ duration: reduce ? 0 : 0.2 }}
             id="mobile-menu"
             ref={mobilePanelRef}
-            className="container-page lg:hidden"
+            className="mx-auto w-full max-w-[1144px] px-3 lg:hidden"
           >
             <div className="mt-2 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl border border-border bg-background/95 p-4 backdrop-blur-xl shadow-xl">
               <ul className="flex flex-col">
