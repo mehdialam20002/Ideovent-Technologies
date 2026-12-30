@@ -1467,3 +1467,16 @@ section:has(img[src*="sample"])>div:nth-of-type(3){max-width:72rem!important;mar
 @media(min-width:1024px){section:has(img[src*="sample"])>div:nth-of-type(2){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding-inline:2rem!important}}
 @media(max-width:1023px){section:has(img[src*="sample"])>div[aria-hidden="true"]{display:none!important}main h1{font-size:clamp(2.15rem,7vw,3.2rem)!important;line-height:1.1!important}}
 @media(max-width:480px){section:has(img[src*="sample"]){padding-top:5.25rem!important}section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2){grid-template-columns:minmax(0,1fr)!important}section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(3){justify-self:center}section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(5){justify-self:start;text-align:left}}
+/* CTA card is white inside the navy footer: dark text on it, no white-on-white. */
+footer>div:first-child>div{background:#fff!important;color:#081738!important}
+footer>div:first-child h2{color:#081738!important}
+footer>div:first-child p{color:#475569!important}
+footer>div:first-child a[href^="tel:"]{background:#fff!important;border:1px solid #081738!important;color:#081738!important}
+/* Nav pill narrower and shorter, no hard border line. */
+header>div{max-width:min(64rem,calc(100% - 2rem))!important;border:0!important;box-shadow:0 4px 24px rgba(8,23,56,.08)!important}
+@media(min-width:768px){header>div{height:3.5rem!important}}
+/* Hero mockups inset from the edge and height-capped, still fitted not cropped. */
+section:has(img[src*="sample"])>div:nth-of-type(2){width:100%!important;box-sizing:border-box!important}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2){max-width:34rem!important;margin-inline:auto!important;box-sizing:border-box!important}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2) img{width:100%!important;max-height:21rem!important}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(2) img,section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(3) img{max-height:16rem!important}
