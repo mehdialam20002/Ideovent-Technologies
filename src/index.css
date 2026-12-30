@@ -1485,3 +1485,18 @@ footer>div:first-child>div:nth-child(n+2){background:transparent!important;color
 footer>div:first-child>div:nth-child(n+2) p,footer>div:first-child>div:nth-child(n+2) a,footer>div:first-child>div:nth-child(n+2) h3,footer>div:first-child>div:nth-child(n+2) span,footer>div:first-child>div:nth-child(n+2) li{color:#fff!important}
 footer>div:first-child>div:first-child h2{color:#081738!important}
 footer>div:first-child>div:first-child p{color:#475569!important}
+
+/* Mobile audit 2026-12-30: pill nav, badge clearance, hero size, bottom-bar contrast. */
+@media(max-width:1023px){
+header{padding-top:.5rem!important;padding-bottom:.5rem!important;background:transparent!important;box-shadow:none!important}
+header>div{max-width:calc(100% - 2.5rem)!important;height:3.25rem!important;min-height:0!important;border-radius:999px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 4px 24px rgba(8,23,56,.14)!important;padding-inline:1rem!important}
+header nav{height:3.25rem!important}
+header a img{max-height:2rem!important;width:auto!important}
+main>section:first-of-type{padding-top:5.75rem!important}
+main h1,section:has(img[src*="sample"]) h1{font-size:2rem!important;line-height:1.12!important}
+div.fixed.bottom-0:has(>a[href^="tel:"]){background:#081738!important;color:#fff!important;z-index:60!important}
+div.fixed.bottom-0:has(>a[href^="tel:"])>a{color:#fff!important;background:transparent!important}
+div.fixed.bottom-0:has(>a[href^="tel:"])>a[href*="wa.me"]{background:#16a34a!important;color:#fff!important}
+[aria-label*="chat" i]{bottom:5.75rem!important}
+footer{padding-bottom:5.5rem!important}
+}
