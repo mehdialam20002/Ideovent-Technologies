@@ -1436,3 +1436,34 @@ footer p,footer li,footer span,footer div{color:#e8eefc!important}footer h2,foot
 label{color:#1e293b!important;font-weight:600}input,textarea,select{color:#0f172a!important}input::placeholder,textarea::placeholder{color:#64748b!important;opacity:1}
 article img,a img{object-fit:cover;object-position:top center}
 @media(max-width:767px){[aria-label*="Chat" i],[aria-label*="chat" i]{bottom:88px!important}dialog,[role=dialog]{max-height:86dvh}}
+/* Visual QA fixes 2026-12-30: tablet/mobile overlap, contrast, nav and hero balance. */
+html,body{overflow-x:clip;max-width:100%}
+img,video,canvas{max-width:100%}
+main h1{text-wrap:balance;overflow-wrap:break-word}
+main img[src*="sample"],main img[src*="/work/"]{object-fit:contain!important;background:#f1f5f9}
+table{display:block;max-width:100%;overflow-x:auto}
+[role="dialog"]{max-width:calc(100vw - 2rem)!important;max-height:calc(100dvh - 2rem);overflow:auto}
+header{border-bottom:0!important;box-shadow:none!important}
+header::after{display:none!important}
+header>div{max-width:72rem!important;margin-inline:auto!important}
+@media(min-width:768px){header>div{min-height:0!important;height:3.75rem!important;padding-top:0!important;padding-bottom:0!important}header img{max-height:2.5rem;width:auto}}
+footer>div:first-child{background:linear-gradient(135deg,#0d265c,#081738)!important;color:#fff!important}
+footer>div:first-child h2{color:#fff!important}
+footer>div:first-child p{color:rgba(255,255,255,.85)!important}
+footer>div:first-child a[href^="tel:"]{background:transparent!important;border:1px solid rgba(255,255,255,.8)!important;color:#fff!important}
+footer a,footer button{overflow-wrap:anywhere}
+section:has(img[src*="sample"]){padding-top:5.75rem!important}
+section:has(img[src*="sample"])>div[aria-hidden="true"]{width:46%!important;clip-path:none!important;border-radius:3.5rem 0 0 3.5rem;background:linear-gradient(160deg,#0d265c,#081738)!important}
+section:has(img[src*="sample"])>div:nth-of-type(2){max-width:72rem!important;margin-inline:auto!important;grid-template-columns:minmax(0,1fr)!important;gap:2.5rem!important;padding-inline:1.25rem!important}
+section:has(img[src*="sample"]) h1{font-size:clamp(2.35rem,4.2vw,3.35rem)!important;line-height:1.08!important;font-weight:700!important;max-width:11.5ch}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2){height:auto!important;max-width:36rem!important;width:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div{position:relative!important;inset:auto!important;width:auto!important;max-width:100%!important;min-width:0}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:first-child{grid-column:1/-1}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(3){width:min(10rem,100%)!important;justify-self:end}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(5){justify-self:end;text-align:right}
+section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2) img{height:auto!important;object-fit:contain!important;background:#fff}
+section:has(img[src*="sample"]) a,section:has(img[src*="sample"]) button{max-width:100%;white-space:normal;text-align:center}
+section:has(img[src*="sample"])>div:nth-of-type(3){max-width:72rem!important;margin-inline:auto!important}
+@media(min-width:1024px){section:has(img[src*="sample"])>div:nth-of-type(2){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding-inline:2rem!important}}
+@media(max-width:1023px){section:has(img[src*="sample"])>div[aria-hidden="true"]{display:none!important}main h1{font-size:clamp(2.15rem,7vw,3.2rem)!important;line-height:1.1!important}}
+@media(max-width:480px){section:has(img[src*="sample"]){padding-top:5.25rem!important}section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2){grid-template-columns:minmax(0,1fr)!important}section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(3){justify-self:center}section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(5){justify-self:start;text-align:left}}
