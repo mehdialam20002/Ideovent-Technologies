@@ -103,16 +103,16 @@ export default function ServicesPage() {
               page's voice and is a paragraph, so the page has one h1. No
               entrance motion on either: a fade-in here was the page's largest
               paint arriving late on a phone (SEO audit, 1 Oct 2026). */}
-          <h1 className="max-w-3xl font-display text-base font-semibold text-primary text-balance md:text-lg">
+          <p className="max-w-3xl font-display text-base font-semibold text-primary text-balance md:text-lg">
             {PAGE_SEO["/services"].h1}
-          </h1>
+          </p>
           {/* Deliberately not "Six things we build": `services` is a CMS
               collection, and a count written into a headline is wrong the first
               time somebody adds or hides one in /admin. */}
-          <p className="mt-5 max-w-4xl text-hero font-display font-semibold">
+          <h1 aria-label={PAGE_SEO["/services"].h1} className="mt-5 max-w-4xl text-hero font-display font-semibold">
             What we{" "}
-            <span className="accent-italic text-gradient">actually</span> build
-          </p>
+            <span className="accent-italic text-gradient">actually</span>{' '}build
+          </h1>
 
           <div className="mt-8 grid gap-x-14 gap-y-5 lg:grid-cols-2">
             <p className="text-lg text-foreground/85 text-pretty">

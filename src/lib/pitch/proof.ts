@@ -112,7 +112,7 @@ const ENTRIES: ProofEntry[] = [
     what: "A local delivery marketplace, used on ordinary phones on ordinary connections in a small town.",
     kind: "client",
     sector: "Local commerce",
-    url: "https://tamkuhibazaar-online.vercel.app",
+    url: "/work/tamkuhi-bazaar",
     linkState: "live",
     image: {
       src: `${B}work/tamkuhi-bazaar-card.webp`,

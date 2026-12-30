@@ -416,7 +416,7 @@ export function isMoneyLine(ev: { stage?: string | null; templateId?: string | n
 
 /* ── Masking in lists (members): the lead page shows the number, and logs it ── */
 
-/** "+919810012345" to "+91 98100 •••45". */
+/** "+917761921786" to "+91 98100 •••45". */
 export function maskPhone(p?: string | null): string {
   const raw = (p || "").trim();
   if (!raw) return "";

@@ -73,15 +73,15 @@ function TeamLine() {
     <div className={cn(crm.panel, "flex flex-wrap items-center gap-x-1 gap-y-0.5 px-2 py-1.5")} data-testid="dash-team" aria-label="The team">
       <Link to={CRM.leads} onClick={() => setScope("unassigned", "leads")} className={item} data-testid="dash-unassigned">
         <UsersRound className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-        <span className={cn("font-semibold", crm.num)}>{unassignedOpen}</span> unassigned
+        <span className={cn("font-semibold", crm.num)}>{unassignedOpen}</span>{' '}unassigned
       </Link>
       <Link to={`${CRM.team}?tab=performance`} className={item} data-testid="dash-untouched" title="Assigned more than a day ago, and nothing written on it since">
         <UserX className={cn("h-3.5 w-3.5", untouched ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground")} aria-hidden="true" />
-        <span className={cn("font-semibold", crm.num, untouched > 0 && "text-amber-700 dark:text-amber-300")}>{untouched}</span> untouched over a day
+        <span className={cn("font-semibold", crm.num, untouched > 0 && "text-amber-700 dark:text-amber-300")}>{untouched}</span>{' '}untouched over a day
       </Link>
       <Link to={CRM.today} className={item} data-testid="dash-waiting">
         <Inbox className={cn("h-3.5 w-3.5", waitingOnYou.length ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-        <span className={cn("font-semibold", crm.num)}>{waitingOnYou.length}</span> waiting on you
+        <span className={cn("font-semibold", crm.num)}>{waitingOnYou.length}</span>{' '}waiting on you
       </Link>
     </div>
   );

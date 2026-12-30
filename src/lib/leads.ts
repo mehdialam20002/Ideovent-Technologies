@@ -72,8 +72,8 @@ export type PhoneResult =
  * An Indian number the way people actually type it, and anybody else's with a
  * country code.
  *
- *   98765 43210        +91 98765 43210      +919876543210     09876543210
- *   919876543210       0091 98765 43210     011 2345 6789 (landline)
+ *   98765 43210        +91 98765 43210      +917761921786     07761921786
+ *   917761921786       0091 98765 43210     011 2345 6789 (landline)
  *   +44 20 7946 0958   +1 (415) 555-0100
  *
  * Mobile numbers in India are 10 digits starting 6, 7, 8 or 9. A landline

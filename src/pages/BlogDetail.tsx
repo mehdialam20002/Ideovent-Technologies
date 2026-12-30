@@ -66,7 +66,7 @@ export default function BlogDetail() {
           headingAs="h1"
           eyebrow="Not found"
           icon={<PenLine className="h-5 w-5" aria-hidden="true" />}
-          title={<>We could not find that <span className="accent-italic">article.</span></>}
+          title={<>We could not find that{' '}<span className="accent-italic">article.</span></>}
           body="The post may have been renamed, or taken down because it was no longer accurate. Everything still published is on the blog index."
           action={{ label: "Back to the blog", href: "/blog" }}
           links={[{ label: "Selected work", to: "/work" }, { label: "Talk to us", to: "/contact" }]}
@@ -251,7 +251,7 @@ export default function BlogDetail() {
                 <Share2 className="h-5 w-5" />
               </span>
               <h2 className="font-display text-2xl font-semibold text-balance">
-                Enjoyed this <span className="accent-italic text-gradient">read</span>?
+                Enjoyed this{' '}<span className="accent-italic text-gradient">read</span>?
               </h2>
               <p className="max-w-md text-sm text-muted-foreground">
                 Share it with your team, or start a conversation with us about building something great.
@@ -279,7 +279,7 @@ export default function BlogDetail() {
             <SectionHeading
               align="left"
               eyebrow="Keep reading"
-              title={<>More from the <span className="accent-italic text-gradient">journal</span></>}
+              title={<>More from the{' '}<span className="accent-italic text-gradient">journal</span></>}
               subtitle="Hand-picked articles you might also enjoy."
             />
 

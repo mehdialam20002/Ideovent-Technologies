@@ -42,7 +42,7 @@ export default function Testimonials() {
   return (
     <section className="section relative overflow-hidden">
       <div className="container-page">
-        <SectionHeading eyebrow="Kind words" title={<>Loved by the teams <span className="accent-italic text-gradient">we build with</span></>} />
+        <SectionHeading eyebrow="Kind words" title={<>Loved by the teams{' '}<span className="accent-italic text-gradient">we build with</span></>} />
 
         <div className="relative mx-auto mt-14 max-w-3xl">
           <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card/50 p-8 md:p-12 bg-spotlight">

@@ -64,7 +64,7 @@ export function SectionTitle({ statement, continuation, lead, id, className }: S
   const heading = (cont: ReactNode) => (
     <h2 id={id} className={H2_CLASS}>
       {statement}
-      {continuation ? <> {cont}</> : null}
+      {continuation ? <>{' '}{cont}</> : null}
     </h2>
   );
   // A plain string, NOT cn(). tailwind-merge reads the unknown `text-body` as a
@@ -86,8 +86,8 @@ export function SectionTitle({ statement, continuation, lead, id, className }: S
     <motion.div
       className={className}
       variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
+      initial={false}
+      animate="show"
       // Triggered by the block's TOP crossing 85% of the viewport, not by a
       // share of its height. In a grid row (FaqSection at lg) this block is
       // stretched to the height of the column beside it, so "60% in view" of

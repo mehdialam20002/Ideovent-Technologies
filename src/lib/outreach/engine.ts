@@ -1290,7 +1290,7 @@ export function tidy(text: string): string {
 
 /**
  * +91XXXXXXXXXX for an Indian mobile or landline typed any common way
- * ("98765 43210", "098765-43210", "+91 98765 43210", "919876543210");
+ * ("98765 43210", "098765-43210", "+91 98765 43210", "917761921786");
  * other international numbers keep their + and digits; "" when unusable.
  */
 export function normalisePhone(raw: string | undefined | null): string {

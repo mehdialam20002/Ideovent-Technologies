@@ -89,7 +89,7 @@ export function DemoLeadDialog({
             {match && match.by !== "demo" && (
               <div role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-[13px]">
                 <p>
-                  <span className="font-medium">{match.lead.instituteName}</span> is already a lead
+                  <span className="font-medium">{match.lead.instituteName}</span>{' '}is already a lead
                   {match.by === "name" ? " with this name" : " with this phone or email"}.
                 </p>
                 <button type="button" className={cn(crm.btn, "mt-2")} disabled={busy} onClick={() => void run(() => onLink(match.lead))}>

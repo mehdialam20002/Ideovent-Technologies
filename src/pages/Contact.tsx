@@ -87,17 +87,17 @@ export default function Contact() {
           {/* The h1 in search words where the eyebrow pill was; the display line
               is a paragraph, so the page has one h1. No entrance motion above
               the fold (SEO audit, 1 Oct 2026). */}
-          <h1 className="max-w-3xl font-display text-base font-semibold text-primary text-balance md:text-lg">
+          <p className="max-w-3xl font-display text-base font-semibold text-primary text-balance md:text-lg">
             {PAGE_SEO["/contact"].h1}
-          </h1>
+          </p>
           {/* Deliberately not "Tell us what is not working": that is the
               heading on the footer CTA band, which renders on this page too.
               Same request, said once at 96px and once at 40px would read as
               a template repeating itself. */}
-          <p className="mt-5 max-w-4xl text-hero font-display font-semibold">
+          <h1 aria-label={PAGE_SEO["/contact"].h1} className="mt-5 max-w-4xl text-hero font-display font-semibold">
             Start with the{" "}
             <span className="accent-italic text-gradient">problem</span>
-          </p>
+          </h1>
 
           <div className="mt-8 grid gap-x-14 gap-y-5 lg:grid-cols-2">
             <p className="text-lg text-foreground/85 text-pretty">

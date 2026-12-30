@@ -149,20 +149,6 @@ export default function ContactFormBody() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField
-          id={`${P}-website`}
-          label={copy.websiteLabel}
-          autoComplete={form.need === "software" ? "off" : "url"}
-          autoCapitalize="none"
-          spellCheck={false}
-          maxLength={LIMITS.website}
-          placeholder={copy.websitePlaceholder}
-          hint={copy.websiteHint}
-          value={form.website}
-          onChange={(e) => set("website", e.target.value)}
-          error={errors.website}
-          inputRef={(el) => (refs.current.website = el)}
-        />
-        <TextField
           id={`${P}-phone`}
           label="Phone or WhatsApp"
           type="tel"
@@ -201,24 +187,6 @@ export default function ContactFormBody() {
           error={errors.name}
           inputRef={(el) => (refs.current.name = el)}
         />
-        <TextField
-          id={`${P}-organisation`}
-          label="Business or organisation"
-          optional
-          autoComplete="organization"
-          maxLength={LIMITS.organisation}
-          value={form.organisation}
-          onChange={(e) => set("organisation", e.target.value)}
-        />
-        <TextField
-          id={`${P}-city`}
-          label="City"
-          optional
-          autoComplete="address-level2"
-          maxLength={LIMITS.city}
-          value={form.city}
-          onChange={(e) => set("city", e.target.value)}
-        />
       </div>
 
       <ChoiceChips
@@ -232,30 +200,6 @@ export default function ContactFormBody() {
       />
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <SelectField
-          id={`${P}-budget`}
-          label="Budget"
-          optional
-          placeholder="Choose a range"
-          options={BUDGETS}
-          value={form.budget}
-          onChange={(e) => set("budget", e.target.value as Lead["budget"])}
-        />
-        <TextField
-          id={`${P}-email`}
-          label="Email"
-          optional
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          maxLength={LIMITS.email}
-          value={form.email}
-          onChange={(e) => set("email", e.target.value)}
-          error={errors.email}
-          inputRef={(el) => (refs.current.email = el)}
-        />
       </div>
 
       <TextAreaField

@@ -295,7 +295,7 @@ export default function Footer() {
               differ, and a text mismatch would make React redraw the whole page instead
               of hydrating it: suppressHydrationWarning lets React correct the year in
               place (it covers this element's own text only). */}
-          <p suppressHydrationWarning>© {year} {settings.siteName}. All rights reserved.</p>
+          <p suppressHydrationWarning>© {' '}{year}{' '}{settings.siteName}. All rights reserved.</p>
           <p>Built in {contact.address.line1}, {contact.address.city}.</p>
         </div>
       </div>

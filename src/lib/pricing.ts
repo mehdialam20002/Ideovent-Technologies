@@ -126,10 +126,10 @@ export const yearlyFirstYear = (p: MonthlyPlan) =>
 /**
  * How much less the yearly price is than twelve monthly payments: ₹1,789 on
  * Starter. Printed as the exact figure, with "about two months" beside it,
- * because two months would be ₹1,798: "two months free" alone overstates the
+ * because two months would be ₹4,788 against the first year on monthly (setup included): "two months free" alone overstates the
  * saving by ₹9.
  */
-export const yearlySaving = (p: MonthlyPlan) => (p.yearly ? p.monthly * p.months - p.yearly.price : 0);
+export const yearlySaving = (p: MonthlyPlan) => (p.yearly ? firstYearTotal(p) - p.yearly.price : 0);
 
 /**
  * The buy-out price of a site on a monthly plan. NOT DECIDED ([[BUYOUT_PRICE]]).

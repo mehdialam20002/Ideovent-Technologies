@@ -36,7 +36,7 @@ const LIVE_SITES = [
   { label: "GYM MAP", href: "https://gym-map-customer-web.vercel.app" },
   { label: "WedArt Films", href: "https://wedart.vercel.app" },
   { label: "Atelier Co.", href: "https://eccom2.vercel.app" },
-  { label: "Tamkuhi Bazaar", href: "https://tamkuhibazaar-online.vercel.app" },
+  { label: "Tamkuhi Bazaar", href: "/work/tamkuhi-bazaar" },
 ];
 
 const PROOF_PILL =

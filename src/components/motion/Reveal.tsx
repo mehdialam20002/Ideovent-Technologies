@@ -37,7 +37,7 @@ export function Reveal({
       className={className}
       variants={variants}
       initial="hidden"
-      whileInView="show"
+      animate="show"
       viewport={{ once, amount }}
       transition={delay ? { delay } : undefined}
     >

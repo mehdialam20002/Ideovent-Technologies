@@ -1144,8 +1144,7 @@ export const seed: ContentData = {
       // built out"), so the search snippet must not offer joining today.
       metaDescription: "A gym discovery platform: search by city, area or gym name and compare gyms side by side on price, distance and facilities. Online joining is being built.",
       technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
-      coverImage: `${B}work/gym-map.webp`, gallery: [], liveUrl: "https://gym-map-customer-web.vercel.app",
-      tryThis: "Open it and scroll to the footer. The product tells you, in its own words, that its catalogue is sample data and that accounts and payments are still being built, instead of filling itself with gyms and five-star reviews that do not exist.",
+      coverImage: `${B}work/gym-map.webp`, gallery: [],       tryThis: "Open it and scroll to the footer. The product tells you, in its own words, that its catalogue is sample data and that accounts and payments are still being built, instead of filling itself with gyms and five-star reviews that do not exist.",
       challenge: "Joining a gym in an Indian city is an offline negotiation. The advertised price is rarely the price, the joining fee and the tax appear at the counter, and the only way to compare three gyms is to walk into all three. The job was to put search, comparison and joining in one place, with the full price shown before anyone commits.",
       solution: "A three-control search, city, distance from centre, and free text across city, area or gym name, with discipline filters for strength, cardio, yoga, boxing and swimming. A page per gym, a side-by-side comparison view that states what is being compared, and a plans surface that shows taxes and fees before commitment. Anything not yet working carries a visible “Soon” pill rather than a dead link, so a gym owner can see the shape of the product they are being asked to list on.",
       results: [],
@@ -1161,8 +1160,7 @@ export const seed: ContentData = {
       // The summary is one long sentence, which clip() would cut mid-list with "…".
       metaDescription: "A portfolio and booking site for a wedding photography and films studio: a filterable gallery, three named packages, and an enquiry form with WhatsApp.",
       technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
-      coverImage: `${B}work/wedart-films.webp`, gallery: [], liveUrl: "https://wedart.vercel.app",
-      tryThis: "Scroll to Investment. The three packages are named on the page (Essential, Luxury and Royal) rather than hidden behind “price on request”, so a couple can see what fits their budget before they write in.",
+      coverImage: `${B}work/wedart-films.webp`, gallery: [],       tryThis: "Scroll to Investment. The three packages are named on the page (Essential, Luxury and Royal) rather than hidden behind “price on request”, so a couple can see what fits their budget before they write in.",
       challenge: "A couple choosing a wedding photographer is not comparing features. They are deciding whether they like what this studio’s weddings look like, then whether the date is free and what it costs. So the site has three jobs in that order: show the work, name the price, take the enquiry. Everything else is in the way.",
       solution: "A dark theme with a single gold accent, so a photograph is the only bright object on the screen. The hero is one line of type over one image with two buttons under it (Book Your Date and View Portfolio) because those are the only two things a visitor to a studio site ever wants. The gallery filters between wedding stories, pre-wedding and cinematic films; the packages are named on the page; and a WhatsApp number sits beside the form for the couples who will not wait for an email reply.",
       results: [],
@@ -1179,8 +1177,7 @@ export const seed: ContentData = {
       // "Is built to read as", the summary's own words: "reads as" claimed the effect.
       metaDescription: "This clothing storefront is built to read as an editorial magazine, not a product grid: occasion-led collections, colour picked on the card and a journal.",
       technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
-      coverImage: `${B}work/atelier-co.webp`, gallery: [], liveUrl: "https://eccom2.vercel.app",
-      // The wordmark mismatch is the FIRST thing said about this project, because
+      coverImage: `${B}work/atelier-co.webp`, gallery: [],       // The wordmark mismatch is the FIRST thing said about this project, because
       // it is the first thing a visitor notices: the cover screenshot reads one
       // brand while the card title reads another. Letting a prospect discover
       // that unexplained costs more than saying it ourselves. It stays here
@@ -1202,8 +1199,7 @@ export const seed: ContentData = {
       // deliver" is tryThis: "The first thing the homepage asks is where you are".
       metaDescription: "This hyperlocal delivery marketplace is for groceries, food and daily essentials in a cluster of small towns, and its first screen asks where to deliver.",
       technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
-      coverImage: `${B}work/tamkuhi-bazaar.webp`, gallery: [], liveUrl: "https://tamkuhibazaar-online.vercel.app",
-      tryThis: "Look at the first fold. The first thing the homepage asks is where you are, and it names the towns it covers in the sub-headline. A marketplace that cannot reach your street is worse than no marketplace, so it answers that before it sells you anything.",
+      coverImage: `${B}work/tamkuhi-bazaar.webp`, gallery: [],       tryThis: "Look at the first fold. The first thing the homepage asks is where you are, and it names the towns it covers in the sub-headline. A marketplace that cannot reach your street is worse than no marketplace, so it answers that before it sells you anything.",
       challenge: "National quick-commerce apps do not serve small towns, so ordering from a local shop means a phone call, an unpriced list and no idea when anything arrives. The whole design turns on one question, asked in the first fold and nowhere else: where are you?",
       solution: "A location-first hero with a delivery-address field and a single Order Now action above everything else, and the covered towns named in the sub-headline rather than hidden behind a “check availability” flow. Below it: category tiles, a best-seller carousel, a plain three-step explainer, a persistent cart with a live badge, and a coverage section that states the current service area instead of implying national reach.",
       results: [],

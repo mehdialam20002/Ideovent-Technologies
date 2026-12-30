@@ -50,7 +50,7 @@ export default function DemoExpired({ site }: { site: DemoSite }) {
             </p>
             <h1 className="mt-4 font-display text-3xl font-light leading-tight sm:text-4xl">
               This demonstration site for{" "}
-              <span className="font-extrabold">{site.instituteName}</span> has expired.
+              <span className="font-extrabold">{site.instituteName}</span>{' '}has expired.
             </h1>
             <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
               It was a working example built to show what the institute&rsquo;s website could

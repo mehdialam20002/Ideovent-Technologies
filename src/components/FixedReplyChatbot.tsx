@@ -102,7 +102,7 @@ export default function FixedReplyChatbot() {
   };
 
   return (
-    <div style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 9999, fontFamily: 'inherit' }}>
+    <div className="fixed bottom-24 right-4 z-[9999] md:bottom-4" style={{     fontFamily: 'inherit' }}>
       {open && (
         <section aria-label="Ideovent chat" style={{ width: 'min(380px, calc(100vw - 24px))', height: 'min(560px, calc(100dvh - 110px))', display: 'flex', flexDirection: 'column', background: '#fff', color: '#10231c', borderRadius: 18, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,.35)', marginBottom: 12, border: '1px solid rgba(0,0,0,.08)' }}>
           <header style={{ background: '#0b3d2e', color: '#fff', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>

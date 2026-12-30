@@ -393,12 +393,12 @@ export default function Work() {
               is a paragraph, so the page has one h1. No entrance motion above
               the fold: this hero's fade-in was the page's largest paint arriving
               late on a phone (SEO audit, 1 Oct 2026). */}
-          <h1 className="max-w-3xl font-display text-base font-semibold text-primary text-balance md:text-lg">
+          <p className="max-w-3xl font-display text-base font-semibold text-primary text-balance md:text-lg">
             {PAGE_SEO["/work"].h1}
-          </h1>
-          <p className="mt-5 max-w-5xl text-hero font-display font-semibold">
-            Open <span className="accent-italic text-gradient">something</span>
           </p>
+          <h1 aria-label={PAGE_SEO["/work"].h1} className="mt-5 max-w-5xl text-hero font-display font-semibold">
+            Open{' '}<span className="accent-italic text-gradient">something</span>
+          </h1>
 
           <div className="mt-8 grid gap-x-14 gap-y-5 lg:grid-cols-2">
             <p className="text-lg text-foreground/85 text-pretty">
@@ -644,7 +644,7 @@ export default function Work() {
         <EmptyState
           eyebrow="Selected work"
           icon={<FolderSearch className="h-5 w-5" aria-hidden="true" />}
-          title={<>Nothing is <span className="accent-italic">published here yet.</span></>}
+          title={<>Nothing is{' '}<span className="accent-italic">published here yet.</span></>}
           body="No count, no placeholder cards. When a client agrees that we may show their project, it appears on this page with its live address."
           action={{ label: "Tell us what you are building", href: "/contact" }}
           links={[{ label: "What we build", to: "/services" }, { label: "Prices", to: "/pricing" }]}

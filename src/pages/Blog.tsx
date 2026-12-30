@@ -64,12 +64,12 @@ export default function Blog() {
               is a paragraph, so the page has one h1. No entrance motion above the
               fold (SEO audit, 1 Oct 2026). */}
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-            <h1 className="mt-8 max-w-2xl font-display text-base font-semibold text-primary text-balance md:mt-0 md:text-lg">
+            <p className="mt-8 max-w-2xl font-display text-base font-semibold text-primary text-balance md:mt-0 md:text-lg">
               {PAGE_SEO["/blog"].h1}
-            </h1>
-            <p className="text-display font-display font-semibold">
-              Ideas worth <span className="accent-italic text-gradient">building</span> on
             </p>
+            <h1 aria-label={PAGE_SEO["/blog"].h1} className="text-display font-display font-semibold">
+              Ideas worth{' '}<span className="accent-italic text-gradient">building</span>{' '}on
+            </h1>
             <p className="text-base text-muted-foreground text-pretty md:text-lg">
               Plain guides for business owners: what a website costs in India, paying monthly or
               once, and what a clinic, school or coaching institute website needs to show.
@@ -87,7 +87,7 @@ export default function Blog() {
           className="pt-0"
           eyebrow="Notes"
           icon={<PenLine className="h-5 w-5" aria-hidden="true" />}
-          title={<>Nothing is <span className="accent-italic">published yet.</span></>}
+          title={<>Nothing is{' '}<span className="accent-italic">published yet.</span></>}
           body="When we write something worth reading it lands here. In the meantime the work and the price list say more about how we build than an article would."
           action={{ label: "Selected work", href: "/work" }}
           links={[{ label: "Prices", to: "/pricing" }, { label: "Talk to us", to: "/contact" }]}
@@ -161,7 +161,7 @@ export default function Blog() {
               <SectionHeading
                 align="left"
                 eyebrow="All articles"
-                title={<>From the <span className="accent-italic text-gradient">journal</span></>}
+                title={<>From the{' '}<span className="accent-italic text-gradient">journal</span></>}
                 subtitle="Browse everything we’ve published, or filter by topic."
               />
 

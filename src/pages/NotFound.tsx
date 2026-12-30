@@ -29,7 +29,7 @@ export default function NotFound() {
         eyebrow="Page not found"
         title={
           <>
-            This page took a <span className="accent-italic">wrong turn.</span>
+            This page took a{' '}<span className="accent-italic">wrong turn.</span>
           </>
         }
         body="The address may have been moved or renamed, or it may never have existed. Nothing is lost: everything on the site is two clicks from here."

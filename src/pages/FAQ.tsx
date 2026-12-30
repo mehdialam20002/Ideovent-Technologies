@@ -115,12 +115,12 @@ export default function FAQ() {
             {/* The h1 in search words where the eyebrow pill was; the display
                 line is a paragraph, so the page keeps one h1. No entrance
                 motion above the fold (it delayed the largest paint). */}
-            <h1 className="mx-auto max-w-2xl font-display text-base font-semibold text-primary text-balance md:text-lg">
+            <p className="mx-auto max-w-2xl font-display text-base font-semibold text-primary text-balance md:text-lg">
               {PAGE_SEO["/faq"].h1}
-            </h1>
-            <p className="mt-5 text-hero font-display font-semibold">
-              Questions, <span className="accent-italic text-gradient">answered</span>
             </p>
+            <h1 aria-label={PAGE_SEO["/faq"].h1} className="mt-5 text-hero font-display font-semibold">
+              Questions, <span className="accent-italic text-gradient">answered</span>
+            </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground text-pretty">
               Everything you might want to know before we start working together: what it costs,
               how projects run, local SEO, and the details of our internship programme. Still
@@ -265,7 +265,7 @@ export default function FAQ() {
               <Aurora className="opacity-70" />
               <div className="relative mx-auto max-w-2xl">
                 <h2 className="text-display font-display font-semibold">
-                  Still have a <span className="accent-italic text-gradient">question?</span>
+                  Still have a{' '}<span className="accent-italic text-gradient">question?</span>
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground text-pretty md:text-lg">
                   If you didn’t find what you were looking for, tell us what’s on your mind and we’ll

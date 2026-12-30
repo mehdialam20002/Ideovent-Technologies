@@ -72,7 +72,7 @@ export default function OneTime() {
         {/* EduFlow, kept from the old page in one paragraph: it is not for sale,
             and a school should hear that here rather than later. */}
         <p className="mt-12 max-w-3xl rounded-2xl border border-border bg-card/50 p-5 text-sm text-muted-foreground text-pretty">
-          <span className="font-medium text-foreground">A note on EduFlow.</span> Our school management platform is in
+          <span className="font-medium text-foreground">A note on EduFlow.</span>{' '}Our school management platform is in
           development. It is not available to buy, there is no demo, and we will not quote it. If you need a school or
           coaching system now, the portal line above is how we would build it.{" "}
           <Link to="/eduflow" className="underline underline-offset-2 hover:text-foreground">

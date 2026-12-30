@@ -66,7 +66,7 @@ function PlanCard({ id, onStart }: { id: PlanId; onStart: (c: Choice) => void })
         {p.yearly && (
           <p className="mt-1.5 text-sm text-muted-foreground text-pretty">
             Or {inr(p.yearly.price)} for the year, paid upfront
-            {p.yearly.setupApplies ? `, plus the ${inr(p.setup)} setup` : ""}: {inr(yearlySaving(p))} less than 12 monthly
+            {p.yearly.setupApplies ? `, plus the ${inr(p.setup)} setup` : ""}: {inr(yearlySaving(p))} less than the first year on monthly
             payments, about two months.
           </p>
         )}

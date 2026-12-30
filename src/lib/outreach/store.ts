@@ -202,7 +202,7 @@ export interface OutreachStore {
 /* ── Normalisation ───────────────────────────────────────────────────────── */
 
 /**
- * "+91 98100 12345", "098100-12345", "9810012345", "+91-11-46571119",
+ * "+91 98100 12345", "098100-12345", "7761921786", "+91-11-46571119",
  * "011-46508577" all become +91 followed by ten digits. A number that is not
  * recognisably Indian keeps its digits with a leading + (or undefined if it
  * has fewer than 7 digits).

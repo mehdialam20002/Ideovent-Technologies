@@ -215,7 +215,7 @@ function SearchState() {
               </Button>
             </div>
             <p id="cert-id-help" className="mt-4 text-sm text-muted-foreground">
-              IDs look like <span className="font-mono text-foreground">INT2025A73</span> and are
+              IDs look like <span className="font-mono text-foreground">INT2025A73</span>{' '}and are
               case-insensitive. They never contain the letters I or O or the digits 0 or 1, so if you are reading
               one of those off the paper it is a 1-for-I, 0-for-O misread.
             </p>

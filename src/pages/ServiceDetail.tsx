@@ -66,7 +66,7 @@ export default function ServiceDetail() {
           headingAs="h1"
           eyebrow="Not found"
           icon={<Search className="h-5 w-5" aria-hidden="true" />}
-          title={<>We could not find that <span className="accent-italic">service.</span></>}
+          title={<>We could not find that{' '}<span className="accent-italic">service.</span></>}
           body="It may have been renamed, or it may no longer be something we take on. Everything we do build is on one page."
           action={{ label: "All services", href: "/services" }}
           links={[{ label: "Selected work", to: "/work" }, { label: "Prices", to: "/pricing" }]}

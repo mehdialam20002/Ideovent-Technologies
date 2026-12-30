@@ -42,7 +42,7 @@ export default function CaseStudy() {
           icon={<FolderSearch className="h-5 w-5" aria-hidden="true" />}
           title={
             <>
-              We could not find that <span className="accent-italic">project.</span>
+              We could not find that{' '}<span className="accent-italic">project.</span>
             </>
           }
           body="The case study may have been renamed, or the project may have come off the site. Every project we can show is on one page."
@@ -547,7 +547,7 @@ export default function CaseStudy() {
             <SectionHeading
               align="left"
               eyebrow="Gallery"
-              title={<>A closer <span className="accent-italic text-gradient">look</span></>}
+              title={<>A closer{' '}<span className="accent-italic text-gradient">look</span></>}
               subtitle="Selected screens and moments from the build."
             />
             <motion.div
@@ -616,7 +616,7 @@ export default function CaseStudy() {
               <SectionHeading
                 align="left"
                 eyebrow="Keep exploring"
-                title={<>More <span className="accent-italic text-gradient">work</span></>}
+                title={<>More{' '}<span className="accent-italic text-gradient">work</span></>}
                 subtitle="Other projects you might want to see."
               />
               <Link

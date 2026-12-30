@@ -221,7 +221,7 @@ export default function AdminCertificates() {
             </p>
             <p className="mt-2">
               Before printing a batch, do one of two things: point{" "}
-              <span className="font-mono text-foreground">VITE_PUBLIC_URL</span> at the real domain once
+              <span className="font-mono text-foreground">VITE_PUBLIC_URL</span>{' '}at the real domain once
               it resolves, or accept it and keep this deployment's address alive permanently. Issuing
               is not blocked, because for a certificate you are only going to email, it does not matter.
             </p>
@@ -239,7 +239,7 @@ export default function AdminCertificates() {
           <p className="text-muted-foreground">
             This admin session is not on the public site. QR codes are still generated against{" "}
             <span className="font-mono text-foreground">{CANONICAL_ORIGIN}</span>, never this origin. But{" "}
-            <span className="font-medium text-foreground">that domain must actually resolve</span> before a
+            <span className="font-medium text-foreground">that domain must actually resolve</span>{' '}before a
             printed certificate is worth anything. Scan one with a phone on mobile data before you send it.
           </p>
         </div>
@@ -249,7 +249,7 @@ export default function AdminCertificates() {
         <div className="mb-4 flex items-start gap-2.5 rounded-2xl border border-border bg-muted/40 p-3.5 text-sm">
           <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <p className="text-muted-foreground">
-            Local mode: everything you save lives in <span className="font-mono">localStorage</span> in this
+            Local mode: everything you save lives in <span className="font-mono">localStorage</span>{' '}in this
             browser only. Nobody else can verify a certificate issued here. Wire Supabase before issuing a real
             one, see <span className="font-mono">SUPABASE_SETUP.md</span>.
           </p>
@@ -578,8 +578,8 @@ export default function AdminCertificates() {
                   <h3 className="text-sm font-semibold">Admin only: never published</h3>
                 </div>
                 <p className="mb-3 text-xs text-muted-foreground">
-                  Stored in the <span className="font-mono">certificateGrades</span> collection, which
-                  <span className="font-mono"> supabase/migrations/0002</span> excludes from the public read
+                  Stored in the <span className="font-mono">certificateGrades</span>{' '}collection, which
+                  <span className="font-mono"> supabase/migrations/0002</span>{' '}excludes from the public read
                   policy. It is not on the certificate record, not in{" "}
                   <span className="font-mono">public/certificates.json</span>, and not in the JS bundle. Confirmed
                   by Mehdi, 24 Sep 2026: numeric grades do not appear on the verification page.

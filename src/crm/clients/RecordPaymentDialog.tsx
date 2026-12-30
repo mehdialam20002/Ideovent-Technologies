@@ -113,7 +113,7 @@ export function RecordPaymentDialog({ clientId, projectId, docId, onClose, onRec
           <p role="status">Recorded: {rs(done.p.amount)}{done.p.tds ? ` and TDS ${rs(done.p.tds)}` : ""} on {day(done.p.receivedOn)}, against {doc?.number}.</p>
           {done.receipt ? (
             <>
-              <p data-testid="receipt-issued">Receipt <span className="font-mono">{done.receipt.number}</span> issued. Download it from Documents and e-mail it today.</p>
+              <p data-testid="receipt-issued">Receipt <span className="font-mono">{done.receipt.number}</span>{' '}issued. Download it from Documents and e-mail it today.</p>
               {onMessage && (
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className={crm.btn} onClick={() => onMessage(["cp_payment_receipt_em_en"], { paymentId: done.p.id })} data-testid="payment-receipt-email">E-mail the receipt</button>

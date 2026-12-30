@@ -9,7 +9,7 @@ const sample = (id: string, alt: string, category: PhotographerPhoto["category"]
 });
 
 const photos: PhotographerPhoto[] = [
-  sample("1519741497674-611481863552", "couple walking down the aisle", "candid"),
+  sample("1517761921786-611481863552", "couple walking down the aisle", "candid"),
   sample("1511285560929-80b456fea0bc", "wedding ceremony", "traditional"),
   sample("1465495976277-4387d4b0b4c6", "hands with henna and flowers", "haldi-mehndi"),
   sample("1583939003579-730e3918a45a", "couple in wedding dress", "candid"),
