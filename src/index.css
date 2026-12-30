@@ -1480,3 +1480,8 @@ section:has(img[src*="sample"])>div:nth-of-type(2){width:100%!important;box-sizi
 section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2){max-width:34rem!important;margin-inline:auto!important;box-sizing:border-box!important}
 section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2) img{width:100%!important;max-height:21rem!important}
 section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(2) img,section:has(img[src*="sample"])>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-child(3) img{max-height:16rem!important}
+/* Only the CTA card is white; footer link/copyright blocks stay navy with white text. */
+footer>div:first-child>div:nth-child(n+2){background:transparent!important;color:#fff!important}
+footer>div:first-child>div:nth-child(n+2) p,footer>div:first-child>div:nth-child(n+2) a,footer>div:first-child>div:nth-child(n+2) h3,footer>div:first-child>div:nth-child(n+2) span,footer>div:first-child>div:nth-child(n+2) li{color:#fff!important}
+footer>div:first-child>div:first-child h2{color:#081738!important}
+footer>div:first-child>div:first-child p{color:#475569!important}
