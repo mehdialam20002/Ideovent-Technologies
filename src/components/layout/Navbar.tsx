@@ -546,7 +546,6 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle className="hidden sm:inline-flex" />
             <div className="hidden lg:block">
               {/* Same plain shape as the home hero's buttons (1 Oct 2026, hero
                   brief item 5): no pill, no 40px glow. CtaButton's defaults
@@ -792,9 +791,6 @@ export default function Navbar() {
 
               <div className="mt-4 flex items-center gap-3 border-t border-border/70 px-1 pt-4">
                 <CtaButton cta={nav.header.cta} size="lg" className="flex-1 rounded-lg shadow-none" />
-                {/* h-11 rather than the default h-9: inside the sheet this is a tap
-                    target on a phone, and 36px is under the 44px minimum. */}
-                <ThemeToggle className="h-11 w-11" />
               </div>
 
               {/* A second, unambiguous way out. The toggle at the top of the screen is
